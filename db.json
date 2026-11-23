@@ -1,6 +1,6 @@
 {
   "products": [
-     {
+    {
       "id": "1",
       "name": "AURAFIT Performance T-Shirt",
       "category": "men",
@@ -34,7 +34,7 @@
       "id": "4",
       "name": "AURAFIT Training Cap",
       "category": "accessories",
-      "price": 1399,
+      "price": 399,
       "image": "/images/products/training-cap.webp",
       "description": "Next workout in the adjustable training cap..",
       "stock": 20,
@@ -54,27 +54,436 @@
       "id": "6",
       "name": "AURAFIT Training Hoodie",
       "category": "men",
-      "price": 1899,
+      "price": 1599,
       "image": "/images/products/training-hoodie.jpg",
       "description": "Premium hoodie for training and casual wear.",
       "stock": 12,
       "featured": true
+    },
+    {
+      "id": "7",
+      "name": "AURAFIT 2 in 1 shorts",
+      "category": "women",
+      "price": 499,
+      "image": "/images/products/Short 2 en 1.jpg",
+      "description": "Premium hoodie for training and casual wear.",
+      "stock": 30,
+      "featured": true
+    },
+    {
+      "id": "8",
+      "name": "AURAFIT Women's gymbag",
+      "category": "accessories",
+      "price": 1499,
+      "image": "/images/products/AURAFIT Women's gymbag.jpg",
+      "description": "Premium hoodie for training and casual wear.",
+      "stock": 30,
+      "featured": true
+    },
+    {
+      "id": "9",
+      "name": "AURAFIT Women's t-shirt",
+      "category": "women",
+      "price": 1299,
+      "image": "/images/products/AURAFIT Women's t-shirt.jpg",
+      "description": "Premium hoodie for training and casual wear.",
+      "stock": 30,
+      "featured": false
+    },
+    {
+      "id": "10",
+      "name": "Metal Shaker - Black",
+      "category": "accessories",
+      "price": 799,
+      "image": "/images/products/Metal Shaker - Black.jpg",
+      "description": "Premium hoodie for training and casual wear.",
+      "stock": 30,
+      "featured": false
     }
   ],
   "users": [
     {
-      "name": "john",
-      "email": "pelvis-rebel07@bravealias.com",
+      "id": "admin-001",
+      "name": "Admin",
+      "email": "admin@gmail.com",
+      "password": "admin123",
+      "role": "admin",
+      "cart": [],
+      "wishlist": []
+    },
+    {
+      "name": "jisan",
+      "email": "jisan@gmail.com",
       "password": "123",
-      "id": "7mtCXEuqeQg"
+      "cart": [],
+      "wishlist": [
+        {
+          "id": "2",
+          "name": "AURAFIT Women's Essential Quarter-Zip Training Top",
+          "category": "women",
+          "price": 1599,
+          "image": "/images/products/AURAFIT Women's Essential Quarter-Zip Training Top.jpg",
+          "description": "comfortable and confident through every workout with the AURAFIT Women's Essential Quarter-Zip Training Top.",
+          "stock": 18,
+          "featured": true
+        }
+      ],
+      "id": "Ve55P4kJqlk"
+    },
+    {
+      "name": "amna liya",
+      "email": "amna@gmail.com",
+      "password": "amnamol",
+      "cart": [
+        {
+          "id": "2",
+          "name": "AURAFIT Women's Essential Quarter-Zip Training Top",
+          "category": "women",
+          "price": 1599,
+          "image": "/images/products/AURAFIT Women's Essential Quarter-Zip Training Top.jpg",
+          "description": "comfortable and confident through every workout with the AURAFIT Women's Essential Quarter-Zip Training Top.",
+          "stock": 18,
+          "featured": true,
+          "size": "XL",
+          "quantity": 1
+        },
+        {
+          "id": "1",
+          "name": "AURAFIT Performance T-Shirt",
+          "category": "men",
+          "price": 1299,
+          "image": "/images/products/performance-tshirt.jpg",
+          "description": "Lightweight performance training t-shirt.",
+          "stock": 25,
+          "featured": true,
+          "size": "M",
+          "quantity": 1
+        }
+      ],
+      "wishlist": [
+        {
+          "id": "2",
+          "name": "AURAFIT Women's Essential Quarter-Zip Training Top",
+          "category": "women",
+          "price": 1599,
+          "image": "/images/products/AURAFIT Women's Essential Quarter-Zip Training Top.jpg",
+          "description": "comfortable and confident through every workout with the AURAFIT Women's Essential Quarter-Zip Training Top.",
+          "stock": 18,
+          "featured": true
+        }
+      ],
+      "id": "r2MU2Z9ks1E"
     },
     {
       "name": "munavar",
-      "email": "Munavar@gmail.com",
+      "email": "ali@gmail.com",
       "password": "123123",
-      "id": "a7PqaJ1C19M"
+      "cart": [],
+      "wishlist": [],
+      "id": "ZTjiJL5dbp8"
+    },
+    {
+      "name": "munavar",
+      "email": "mun@gmail.com",
+      "password": "123456",
+      "cart": [
+        {
+          "id": "8",
+          "name": "AURAFIT Women's gymbag",
+          "category": "accessories",
+          "price": 1499,
+          "image": "/images/products/AURAFIT Women's gymbag.jpg",
+          "description": "Premium hoodie for training and casual wear.",
+          "stock": 30,
+          "featured": true,
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "id": "6",
+          "name": "AURAFIT Training Hoodie",
+          "category": "men",
+          "price": 1599,
+          "image": "/images/products/training-hoodie.jpg",
+          "description": "Premium hoodie for training and casual wear.",
+          "stock": 12,
+          "featured": true,
+          "size": "M",
+          "quantity": 1
+        }
+      ],
+      "wishlist": [],
+      "id": "A2yJ9fXMaF8"
     }
   ],
-  "orders": [],
+  "orders": [
+    {
+      "id": "2aBO4tkVeOA",
+      "userId": "Ve55P4kJqlk",
+      "customerName": "jisan",
+      "customerEmail": "jisan@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra kakanjeri",
+        "city": "mumbai",
+        "state": "kerala",
+        "postalCode": "673638",
+        "phone": "22449496931"
+      },
+      "items": [
+        {
+          "id": "2",
+          "name": "AURAFIT Women's Essential Quarter-Zip Training Top",
+          "category": "women",
+          "price": 1599,
+          "image": "/images/products/AURAFIT Women's Essential Quarter-Zip Training Top.jpg",
+          "description": "comfortable and confident through every workout with the AURAFIT Women's Essential Quarter-Zip Training Top.",
+          "stock": 18,
+          "featured": true,
+          "size": "L",
+          "quantity": 3
+        }
+      ],
+      "subtotal": 4797,
+      "shippingFee": 0,
+      "total": 4797,
+      "paymentMethod": "upi",
+      "status": "Processing",
+      "createdAt": "2026-11-17T04:54:26.757Z"
+    },
+    {
+      "id": "CRTlNm0vLpQ",
+      "userId": "Ve55P4kJqlk",
+      "customerName": "jisang ",
+      "customerEmail": "jisan@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra kakanjeri",
+        "city": "mumbai",
+        "state": "kerala",
+        "postalCode": "673638",
+        "phone": "+9122449496931"
+      },
+      "items": [
+        {
+          "id": "3",
+          "name": "AURAFIT Training Shorts",
+          "category": "men",
+          "price": 999,
+          "image": "/images/products/training-shorts.jpg",
+          "description": "Comfortable shorts for gym sessions.",
+          "stock": 30,
+          "featured": true,
+          "size": "XL",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 999,
+      "shippingFee": 99,
+      "total": 1098,
+      "paymentMethod": "cod",
+      "status": "Processing",
+      "createdAt": "2026-11-17T05:14:08.834Z"
+    },
+    {
+      "id": "DNFp_h2yhzw",
+      "userId": "Ve55P4kJqlk",
+      "customerName": "jisan",
+      "customerEmail": "jisan@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra kakanjeri",
+        "city": "mumbai",
+        "state": "kerala",
+        "postalCode": "673638",
+        "phone": "+9122449496931"
+      },
+      "items": [
+        {
+          "id": "3",
+          "name": "AURAFIT Training Shorts",
+          "category": "men",
+          "price": 999,
+          "image": "/images/products/training-shorts.jpg",
+          "description": "Comfortable shorts for gym sessions.",
+          "stock": 30,
+          "featured": true,
+          "size": "M",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 999,
+      "shippingFee": 99,
+      "total": 1098,
+      "paymentMethod": "card",
+      "status": "Processing",
+      "createdAt": "2026-11-17T05:59:07.062Z"
+    },
+    {
+      "id": "0thcrg4_P3Q",
+      "userId": "r2MU2Z9ks1E",
+      "customerName": "amna liya",
+      "customerEmail": "amna@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra kakanjeri",
+        "city": "mumbai",
+        "state": "kerala",
+        "postalCode": "673638",
+        "phone": "+9122449496931"
+      },
+      "items": [
+        {
+          "id": "3",
+          "name": "AURAFIT Training Shorts",
+          "category": "men",
+          "price": 999,
+          "image": "/images/products/training-shorts.jpg",
+          "description": "Comfortable shorts for gym sessions.",
+          "stock": 30,
+          "featured": true,
+          "size": "M",
+          "quantity": 1
+        },
+        {
+          "id": "1",
+          "name": "AURAFIT Performance T-Shirt",
+          "category": "men",
+          "price": 1299,
+          "image": "/images/products/performance-tshirt.jpg",
+          "description": "Lightweight performance training t-shirt.",
+          "stock": 25,
+          "featured": true,
+          "size": "S",
+          "quantity": 1
+        },
+        {
+          "id": "1",
+          "name": "AURAFIT Performance T-Shirt",
+          "category": "men",
+          "price": 1299,
+          "image": "/images/products/performance-tshirt.jpg",
+          "description": "Lightweight performance training t-shirt.",
+          "stock": 25,
+          "featured": true,
+          "size": "L",
+          "quantity": 1
+        },
+        {
+          "id": "5",
+          "name": "AURAFIT Gym Bag",
+          "category": "accessories",
+          "price": 1199,
+          "image": "/images/products/gym-bag.png",
+          "description": "Spacious gym bag for everyday training.",
+          "stock": 15,
+          "featured": true,
+          "size": "XL",
+          "quantity": 2
+        }
+      ],
+      "subtotal": 5995,
+      "shippingFee": 0,
+      "total": 5995,
+      "paymentMethod": "card",
+      "status": "Processing",
+      "createdAt": "2026-11-17T06:07:03.359Z"
+    },
+    {
+      "id": "Vh_4UX_1dtI",
+      "userId": "ZTjiJL5dbp8",
+      "customerName": "munavar",
+      "customerEmail": "ali@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra kakanjeri",
+        "city": "mumbai",
+        "state": "kerala",
+        "postalCode": "673638",
+        "phone": "+9122449496931"
+      },
+      "items": [
+        {
+          "id": "4",
+          "name": "AURAFIT Training Cap",
+          "category": "accessories",
+          "price": 399,
+          "image": "/images/products/training-cap.webp",
+          "description": "Next workout in the adjustable training cap..",
+          "stock": 20,
+          "featured": false,
+          "size": "S",
+          "quantity": 2
+        }
+      ],
+      "subtotal": 798,
+      "shippingFee": 99,
+      "total": 897,
+      "paymentMethod": "cod",
+      "status": "Processing",
+      "createdAt": "2026-11-17T09:35:07.116Z"
+    },
+    {
+      "id": "_k_OaYVztPg",
+      "userId": "A2yJ9fXMaF8",
+      "customerName": "munavar",
+      "customerEmail": "mun@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra",
+        "city": "kakanjeri",
+        "state": "kerala",
+        "postalCode": "673638",
+        "phone": "9400613286"
+      },
+      "items": [
+        {
+          "id": "4",
+          "name": "AURAFIT Training Cap",
+          "category": "accessories",
+          "price": 399,
+          "image": "/images/products/training-cap.webp",
+          "description": "Next workout in the adjustable training cap..",
+          "stock": 20,
+          "featured": false,
+          "size": "S",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 399,
+      "shippingFee": 99,
+      "total": 498,
+      "paymentMethod": "cod",
+      "status": "Processing",
+      "createdAt": "2026-11-17T10:06:20.920Z"
+    },
+    {
+      "id": "KgGrWASuteM",
+      "userId": "A2yJ9fXMaF8",
+      "customerName": "munavar",
+      "customerEmail": "jisan@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra kakanjeri",
+        "city": "mumbai",
+        "state": "kerala",
+        "postalCode": "673638",
+        "phone": "+9122449496931"
+      },
+      "items": [
+        {
+          "id": "6",
+          "name": "AURAFIT Training Hoodie",
+          "category": "men",
+          "price": 1599,
+          "image": "/images/products/training-hoodie.jpg",
+          "description": "Premium hoodie for training and casual wear.",
+          "stock": 12,
+          "featured": true,
+          "size": "XL",
+          "quantity": 2
+        }
+      ],
+      "subtotal": 3198,
+      "shippingFee": 0,
+      "total": 3198,
+      "paymentMethod": "cod",
+      "status": "Processing",
+      "createdAt": "2026-11-23T06:04:31.551Z"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

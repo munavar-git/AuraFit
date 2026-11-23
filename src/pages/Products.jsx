@@ -1,17 +1,20 @@
 import { getProducts } from "../services/productService";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams, useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import Navbar from "../components/layout/NavBar";
 import Footer from "../components/layout/Footer";
-import { toggleWishlist } from "../redux/wishlistSlice";
+import { useWishlist } from "../hooks/useWishlist";
 
 function Products() {
     const [searchParams, setSearchParams] = useSearchParams();
     const [sort, setSort] = useState("default");
-    const dispatch = useDispatch();
-    const wishlistItems = useSelector((state) => state.wishlist.items);
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    const { isAuthenticated } = useSelector((state) => state.auth);
+    const { isInWishlist, toggleWishlist } = useWishlist();
 
     const categoryParam = searchParams.get("category");
     const category = categoryParam ? categoryParam.toLowerCase() : "all";
@@ -31,8 +34,12 @@ function Products() {
         setSearchParams(nextParams);
     };
 
-    const isItemInWishlist = (id) => {
-        return wishlistItems.some((item) => String(item.id) === String(id));
+    const handleWishlistToggle = (product) => {
+        if (!isAuthenticated) {
+            navigate("/login", { state: { from: location } });
+            return;
+        }
+        toggleWishlist(product);
     };
 
     if (isLoading) {
@@ -144,7 +151,7 @@ function Products() {
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8">
                         {sortedProducts.map((product) => {
-                            const inWishlist = isItemInWishlist(product.id);
+                            const inWishlist = isInWishlist(product.id);
                             return (
                                 <div
                                     key={product.id}
@@ -159,7 +166,7 @@ function Products() {
                                             />
                                         </Link>
                                         <button
-                                            onClick={() => dispatch(toggleWishlist(product))}
+                                            onClick={() => handleWishlistToggle(product)}
                                             className={`absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition shadow-md ${
                                                 inWishlist
                                                     ? "bg-white text-red-500"

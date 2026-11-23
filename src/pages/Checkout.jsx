@@ -1,16 +1,15 @@
 import { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
 import Navbar from "../components/layout/NavBar";
 import Footer from "../components/layout/Footer";
-import { clearCart } from "../redux/cartSlice";
 import { createOrder } from "../services/orderService";
+import { useCart } from "../hooks/useCart";
 
 function Checkout() {
     const navigate = useNavigate();
-    const dispatch = useDispatch();
 
-    const cartItems = useSelector((state) => state.cart.items);
+    const { cart: cartItems, clearCart } = useCart();
     const user = useSelector((state) => state.auth.user);
 
     const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -73,7 +72,7 @@ function Checkout() {
             };
 
             const savedOrder = await createOrder(orderPayload);
-            dispatch(clearCart());
+            await clearCart();
             setOrderSuccess(savedOrder);
         } catch (err) {
             setError(err.message || "Something went wrong while placing your order.");

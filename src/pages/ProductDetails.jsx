@@ -1,22 +1,24 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getProductById } from "../services/productService";
 import { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { addToCart } from "../redux/cartSlice";
-import { toggleWishlist } from "../redux/wishlistSlice";
+import { useSelector } from "react-redux";
 import Navbar from "../components/layout/NavBar";
 import Footer from "../components/layout/Footer";
+import { useCart } from "../hooks/useCart";
+import { useWishlist } from "../hooks/useWishlist";
 
 function ProductDetails() {
     const [size, setSize] = useState("");
     const [addedNotice, setAddedNotice] = useState(false);
     const { id } = useParams();
-    const dispatch = useDispatch();
     const navigate = useNavigate();
+    const location = useLocation();
 
-    const wishlistItems = useSelector((state) => state.wishlist.items);
-    const isInWishlist = wishlistItems.some((item) => String(item.id) === String(id));
+    const { isAuthenticated } = useSelector((state) => state.auth);
+    const { addToCart } = useCart();
+    const { isInWishlist, toggleWishlist } = useWishlist();
+    const isProductInWishlist = isInWishlist(id);
 
     const { data: product, isLoading, isError } = useQuery({
         queryKey: ["product", id],
@@ -54,11 +56,27 @@ function ProductDetails() {
         );
     }
 
-    const handleAddToCart = () => {
+    const handleAddToCart = async () => {
         if (!size) return;
-        dispatch(addToCart({ ...product, size }));
-        setAddedNotice(true);
-        setTimeout(() => setAddedNotice(false), 2500);
+        if (!isAuthenticated) {
+            navigate("/login", { state: { from: location } });
+            return;
+        }
+        try {
+            await addToCart(product, size);
+            setAddedNotice(true);
+            setTimeout(() => setAddedNotice(false), 2500);
+        } catch (err) {
+            console.error("Failed to add to cart:", err);
+        }
+    };
+
+    const handleWishlistToggle = () => {
+        if (!isAuthenticated) {
+            navigate("/login", { state: { from: location } });
+            return;
+        }
+        toggleWishlist(product);
     };
 
     return (
@@ -94,13 +112,13 @@ function ProductDetails() {
                                     {product.category}
                                 </span>
                                 <button
-                                    onClick={() => dispatch(toggleWishlist(product))}
+                                    onClick={handleWishlistToggle}
                                     className={`w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center transition ${
-                                        isInWishlist ? "text-red-500 bg-red-50 border-red-200" : "text-gray-500 hover:text-black hover:border-black"
+                                        isProductInWishlist ? "text-red-500 bg-red-50 border-red-200" : "text-gray-500 hover:text-black hover:border-black"
                                     }`}
-                                    title={isInWishlist ? "In Wishlist" : "Add to Wishlist"}
+                                    title={isProductInWishlist ? "In Wishlist" : "Add to Wishlist"}
                                 >
-                                    <i className={`${isInWishlist ? "ri-heart-fill" : "ri-heart-line"} text-xl`}></i>
+                                    <i className={`${isProductInWishlist ? "ri-heart-fill" : "ri-heart-line"} text-xl`}></i>
                                 </button>
                             </div>
 

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../../redux/authSlice";
+import { useCart } from "../../hooks/useCart";
+import { useWishlist } from "../../hooks/useWishlist";
 
 function Navbar() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -10,14 +12,8 @@ function Navbar() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
-    const cartCount = useSelector((state) =>
-        state.cart.items.reduce(
-            (total, item) => total + item.quantity,
-            0
-        )
-    );
-
-    const wishlistCount = useSelector((state) => state.wishlist.items.length);
+    const { cartCount } = useCart();
+    const { wishlistCount } = useWishlist();
     const { user, isAuthenticated } = useSelector((state) => state.auth);
 
     const handleLogout = () => {

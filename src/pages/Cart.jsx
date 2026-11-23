@@ -1,14 +1,31 @@
-import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/layout/NavBar";
 import Footer from "../components/layout/Footer";
-import { decreaseQuantity, increaseQuantity, removeItem } from "../redux/cartSlice";
+import { useCart } from "../hooks/useCart";
 
 function Cart() {
-    const dispatch = useDispatch();
     const navigate = useNavigate();
-    const cartItems = useSelector((state) => state.cart.items);
-    const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const {
+        cart: cartItems,
+        subtotal: total,
+        isLoading,
+        increaseQuantity,
+        decreaseQuantity,
+        removeFromCart
+    } = useCart();
+
+    if (isLoading) {
+        return (
+            <div className="min-h-screen flex flex-col justify-between bg-white">
+                <Navbar />
+                <div className="flex-1 flex flex-col items-center justify-center py-24">
+                    <div className="w-10 h-10 border-4 border-black border-t-transparent rounded-full animate-spin mb-4"></div>
+                    <p className="text-gray-600 font-medium">Loading your shopping bag...</p>
+                </div>
+                <Footer />
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen flex flex-col justify-between bg-white">
@@ -79,10 +96,7 @@ function Cart() {
                                     <div className="flex flex-col items-center gap-2">
                                         <div className="flex items-center border border-gray-200 rounded-lg px-2 py-1">
                                             <button
-                                                onClick={() => dispatch(decreaseQuantity({
-                                                    id: item.id,
-                                                    size: item.size
-                                                }))}
+                                                onClick={() => decreaseQuantity(item.id, item.size)}
                                                 className="w-6 h-6 flex items-center justify-center text-gray-600 hover:text-black font-bold"
                                             >
                                                 −
@@ -91,10 +105,7 @@ function Cart() {
                                             <span className="w-8 text-center text-sm font-bold">{item.quantity}</span>
 
                                             <button
-                                                onClick={() => dispatch(increaseQuantity({
-                                                    id: item.id,
-                                                    size: item.size
-                                                }))}
+                                                onClick={() => increaseQuantity(item.id, item.size)}
                                                 className="w-6 h-6 flex items-center justify-center text-gray-600 hover:text-black font-bold"
                                             >
                                                 +
@@ -102,10 +113,7 @@ function Cart() {
                                         </div>
 
                                         <button
-                                            onClick={() => dispatch(removeItem({
-                                                id: item.id,
-                                                size: item.size
-                                            }))}
+                                            onClick={() => removeFromCart(item.id, item.size)}
                                             className="text-xs text-red-500 hover:text-red-700 underline"
                                         >
                                             Remove

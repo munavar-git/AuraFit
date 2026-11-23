@@ -1,0 +1,78 @@
+[33mcommit 71e9f110276df8a870d7c34d83ea2508645387e6[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: munavar <mmunavar66@gmail.com>
+Date:   Tue Nov 17 10:29:22 2026 +0530
+
+     connect URL category search params, add A-Z sort
+
+[33mcommit 6f44859393ca260022e7caa1ca5453fb7bb82a71[m
+Author: munavar <mmunavar66@gmail.com>
+Date:   Mon Nov 16 13:06:44 2026 +0530
+
+    added cart page
+
+[33mcommit 6c50fc6541ba61516363a815adedf096c2863bdb[m
+Author: munavar <mmunavar66@gmail.com>
+Date:   Mon Nov 16 05:00:39 2026 +0530
+
+    added productdetail page
+
+[33mcommit 859b2336a59c2ae12a47e794fe6ad8dfeacb8d12[m
+Author: munavar <mmunavar66@gmail.com>
+Date:   Fri Nov 13 20:38:30 2026 +0530
+
+    added brandsection
+
+[33mcommit f463165a8de54d134ea1c3af65b7b9e84d1bc9e7[m
+Author: munavar <mmunavar66@gmail.com>
+Date:   Fri Nov 13 11:47:03 2026 +0530
+
+    added featured products
+
+[33mcommit 0d4e471898145694bac13eb2ca4cd0b0dd742720[m
+Author: munavar <mmunavar66@gmail.com>
+Date:   Thu Nov 12 14:52:18 2026 +0530
+
+    added navBar and herosection
+
+[33mcommit bb1f895aed4b61d016450d335d0705f6336d98fe[m
+Author: munavar <mmunavar66@gmail.com>
+Date:   Wed Nov 11 10:41:47 2026 +0530
+
+    testing commits
+
+[33mcommit 7220175d336553670097c62f72d9a22d81ce18f0[m
+Author: munavar <mmunavar66@gmail.com>
+Date:   Wed Nov 11 10:36:52 2026 +0530
+
+    huui
+
+[33mcommit f9a8db10e5c1e12e29feaa509f181e402f50ccd7[m
+Author: munavar <mmunavar66@gmail.com>
+Date:   Wed Nov 11 10:35:02 2026 +0530
+
+    hhi
+
+[33mcommit 83b827d9d0b5eec891e3eedc82b7dc1302bb5b49[m
+Merge: 2f83f16 8447415
+Author: munavar <mmunavar66@gmail.com>
+Date:   Wed Nov 11 10:32:52 2026 +0530
+
+    Merge remote main and publish project changes
+
+[33mcommit 2f83f16549eff73259f9a2894d4c7a1e578ba8cc[m
+Author: munavar <mmunavar66@gmail.com>
+Date:   Wed Nov 11 10:27:59 2026 +0530
+
+    hi
+
+[33mcommit eca2c0b38e93f2c348d360ff9a9eb465308bd51e[m
+Author: munavar <mmunavar66@gmail.com>
+Date:   Wed Nov 11 07:45:54 2026 +0530
+
+    initial commit-authentication
+
+[33mcommit 8447415c50df54f41d29098a0b1a4c28a19b9c2d[m
+Author: Munavar <mmunavar66@gmail.com>
+Date:   Fri Nov 6 16:31:12 2026 +0530
+
+    Initial commit

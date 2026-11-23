@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import AuthInput from "../../components/auth/AuthInput";
 import AuthButton from "../../components/auth/AuthButton";
@@ -19,6 +19,9 @@ function Register() {
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const location = useLocation();
+
+    const targetPath = location.state?.from?.pathname || "/";
 
     function handleChange(e) {
         const { name, value } = e.target;
@@ -41,7 +44,7 @@ function Register() {
         try {
             const newUser = await registerUser(formData);
             dispatch(loginSuccess(newUser));
-            navigate("/");
+            navigate(targetPath, { replace: true });
         } catch (err) {
             setError(err.message || "Failed to create account");
         } finally {
@@ -60,6 +63,7 @@ function Register() {
                     Already have an account?
                     <Link
                         to="/login"
+                        state={location.state}
                         className="ml-1 font-semibold text-black hover:underline"
                     >
                         Login →
@@ -82,7 +86,7 @@ function Register() {
                         <AuthInput
                             label="Full Name"
                             name="name"
-                            placeholder="e.g. Alex Morgan"
+                            placeholder="your name"
                             value={formData.name}
                             onChange={handleChange}
                             autoComplete="name"

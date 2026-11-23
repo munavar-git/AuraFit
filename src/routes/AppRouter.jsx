@@ -8,19 +8,67 @@ import Cart from '../pages/Cart';
 import Checkout from '../pages/Checkout';
 import Wishlist from '../pages/Wishlist';
 import MyOrders from '../pages/MyOrders';
+import { ProtectedRoute, PublicOnlyRoute } from './ProtectedRoute';
 
 function AppRouter() {
     return (
         <Routes>
+            {/* Public Routes */}
             <Route path="/" element={<Home />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:id" element={<ProductDetails />} />
-            <Route path="/cart" element={<Cart />} />
-            <Route path="/checkout" element={<Checkout />} />
-            <Route path="/wishlist" element={<Wishlist />} />
-            <Route path="/orders" element={<MyOrders />} />
+
+            {/* Auth Only Routes (Redirect to home if already signed in) */}
+            <Route
+                path="/login"
+                element={
+                    <PublicOnlyRoute>
+                        <Login />
+                    </PublicOnlyRoute>
+                }
+            />
+            <Route
+                path="/register"
+                element={
+                    <PublicOnlyRoute>
+                        <Register />
+                    </PublicOnlyRoute>
+                }
+            />
+
+            {/* Protected Routes (Require Authentication) */}
+            <Route
+                path="/cart"
+                element={
+                    <ProtectedRoute>
+                        <Cart />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/wishlist"
+                element={
+                    <ProtectedRoute>
+                        <Wishlist />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/checkout"
+                element={
+                    <ProtectedRoute>
+                        <Checkout />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/orders"
+                element={
+                    <ProtectedRoute>
+                        <MyOrders />
+                    </ProtectedRoute>
+                }
+            />
         </Routes>
     );
 }

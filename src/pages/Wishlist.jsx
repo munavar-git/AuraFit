@@ -1,18 +1,30 @@
-import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import Navbar from "../components/layout/NavBar";
 import Footer from "../components/layout/Footer";
-import { removeFromWishlist } from "../redux/wishlistSlice";
-import { addToCart } from "../redux/cartSlice";
+import { useWishlist } from "../hooks/useWishlist";
+import { useCart } from "../hooks/useCart";
 
 function Wishlist() {
-    const dispatch = useDispatch();
-    const wishlistItems = useSelector((state) => state.wishlist.items);
+    const { wishlist: wishlistItems, isLoading, removeFromWishlist } = useWishlist();
+    const { addToCart } = useCart();
 
-    const handleMoveToCart = (product) => {
-        dispatch(addToCart({ ...product, size: "M" }));
-        dispatch(removeFromWishlist(product.id));
+    const handleMoveToCart = async (product) => {
+        await addToCart(product, "M");
+        await removeFromWishlist(product.id);
     };
+
+    if (isLoading) {
+        return (
+            <div className="min-h-screen flex flex-col justify-between bg-white">
+                <Navbar />
+                <div className="flex-1 flex flex-col items-center justify-center py-24">
+                    <div className="w-10 h-10 border-4 border-black border-t-transparent rounded-full animate-spin mb-4"></div>
+                    <p className="text-gray-600 font-medium">Loading your wishlist...</p>
+                </div>
+                <Footer />
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen flex flex-col justify-between bg-white">
@@ -61,7 +73,7 @@ function Wishlist() {
                                         />
                                     </Link>
                                     <button
-                                        onClick={() => dispatch(removeFromWishlist(product.id))}
+                                        onClick={() => removeFromWishlist(product.id)}
                                         className="absolute top-3 right-3 w-9 h-9 bg-white/90 hover:bg-white rounded-full flex items-center justify-center text-red-500 shadow-sm transition"
                                         title="Remove from Wishlist"
                                     >

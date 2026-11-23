@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import AuthInput from "../../components/auth/AuthInput";
 import AuthButton from "../../components/auth/AuthButton";
@@ -16,6 +16,19 @@ function Login() {
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const location = useLocation();
+
+    // Determine target redirect after successful login
+    const targetPath = location.state?.from?.pathname || "/";
+    const redirectReason = location.state?.from?.pathname
+        ? location.state.from.pathname.includes("checkout")
+            ? "Please sign in to complete your checkout."
+            : location.state.from.pathname.includes("cart")
+                ? "Please sign in to view your shopping bag."
+                : location.state.from.pathname.includes("wishlist")
+                    ? "Please sign in to view your wishlist."
+                    : "Please sign in to access your account."
+        : null;
 
     function handleChange(e) {
         const { name, value } = e.target;
@@ -32,7 +45,7 @@ function Login() {
         try {
             const loggedInUser = await loginUser(formData.email, formData.password);
             dispatch(loginSuccess(loggedInUser));
-            navigate("/");
+            navigate(targetPath, { replace: true });
         } catch (err) {
             setError(err.message || "Invalid email or password");
         } finally {
@@ -52,6 +65,7 @@ function Login() {
                     Don't have an account?
                     <Link
                         to="/register"
+                        state={location.state}
                         className="ml-1 font-semibold text-black hover:underline"
                     >
                         Sign up →
@@ -67,6 +81,13 @@ function Login() {
                     </h1>
 
                     <div className="mx-auto my-6 h-px w-16 bg-black"></div>
+
+                    {redirectReason && (
+                        <div className="mb-6 p-3.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl text-xs font-semibold flex items-center gap-2 text-left">
+                            <i className="ri-lock-line text-base"></i>
+                            <span>{redirectReason}</span>
+                        </div>
+                    )}
 
                     <p className="mb-8 text-sm leading-relaxed text-gray-500">
                         Log in to track your orders, save your wishlist, and breeze through checkout.
@@ -119,6 +140,7 @@ function Login() {
 
                     <Link
                         to="/register"
+                        state={location.state}
                         className="block w-full rounded-full border border-gray-200 bg-gray-50 py-3.5 text-sm font-bold text-gray-800 transition hover:bg-gray-100"
                     >
                         CREATE AN ACCOUNT
