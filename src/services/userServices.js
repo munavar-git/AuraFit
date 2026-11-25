@@ -16,11 +16,13 @@ export async function registerUser(userData) {
     const userPayload = { ...userData };
     delete userPayload.confirmPassword;
 
-    const response = await axios.post(api_url, {
-        ...userPayload,
-        cart: [],
-        wishlist: []
-    });
+   const response = await axios.post(api_url, {
+    ...userPayload,
+    role: "user",
+    isBlocked: false,
+    cart: [],
+    wishlist: []
+});
 
     return response.data;
 }
@@ -41,5 +43,11 @@ export async function loginUser(email, password) {
         throw new Error("Invalid password or email");
     }
 
-    return user;
+    if (user.isBlocked) {
+        throw new Error("Your account has been blocked");
+    }
+
+
+    const {password:_,...safeUser} = user
+    return safeUser;
 }

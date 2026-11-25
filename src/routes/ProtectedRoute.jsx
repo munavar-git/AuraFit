@@ -14,11 +14,17 @@ export function ProtectedRoute({ children }) {
 }
 
 export function PublicOnlyRoute({ children }) {
-    const { isAuthenticated } = useSelector((state) => state.auth);
+    const { user, isAuthenticated } = useSelector(
+        state => state.auth
+    );
 
     if (isAuthenticated) {
-        // If already logged in, redirect away from login/register to home
-        return <Navigate to="/" replace />;
+        return (
+            <Navigate
+                to={user?.role === "admin" ? "/admin" : "/"}
+                replace
+            />
+        );
     }
 
     return children;

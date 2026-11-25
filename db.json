@@ -104,10 +104,11 @@
   "users": [
     {
       "id": "admin-001",
-      "name": "Admin",
-      "email": "admin@gmail.com",
+      "name": "AURAFIT Admin",
+      "email": "admin@aurafit.com",
       "password": "admin123",
       "role": "admin",
+      "isBlocked": false,
       "cart": [],
       "wishlist": []
     },
@@ -128,7 +129,9 @@
           "featured": true
         }
       ],
-      "id": "Ve55P4kJqlk"
+      "id": "Ve55P4kJqlk",
+      "role": "user",
+      "isBlocked": false
     },
     {
       "name": "amna liya",
@@ -172,7 +175,9 @@
           "featured": true
         }
       ],
-      "id": "r2MU2Z9ks1E"
+      "id": "r2MU2Z9ks1E",
+      "role": "user",
+      "isBlocked": false
     },
     {
       "name": "munavar",
@@ -186,32 +191,7 @@
       "name": "munavar",
       "email": "mun@gmail.com",
       "password": "123456",
-      "cart": [
-        {
-          "id": "8",
-          "name": "AURAFIT Women's gymbag",
-          "category": "accessories",
-          "price": 1499,
-          "image": "/images/products/AURAFIT Women's gymbag.jpg",
-          "description": "Premium hoodie for training and casual wear.",
-          "stock": 30,
-          "featured": true,
-          "size": "M",
-          "quantity": 1
-        },
-        {
-          "id": "6",
-          "name": "AURAFIT Training Hoodie",
-          "category": "men",
-          "price": 1599,
-          "image": "/images/products/training-hoodie.jpg",
-          "description": "Premium hoodie for training and casual wear.",
-          "stock": 12,
-          "featured": true,
-          "size": "M",
-          "quantity": 1
-        }
-      ],
+      "cart": [],
       "wishlist": [],
       "id": "A2yJ9fXMaF8"
     }
@@ -224,7 +204,7 @@
       "customerEmail": "jisan@gmail.com",
       "shippingAddress": {
         "address": "kinfra kakanjeri",
-        "city": "mumbai",
+        "city": "ramanattukara",
         "state": "kerala",
         "postalCode": "673638",
         "phone": "22449496931"
@@ -483,6 +463,39 @@
       "paymentMethod": "cod",
       "status": "Processing",
       "createdAt": "2026-11-23T06:04:31.551Z"
+    },
+    {
+      "id": "qGPAzmLm7ao",
+      "userId": "A2yJ9fXMaF8",
+      "customerName": "rida",
+      "customerEmail": "rida@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra kakanjeri",
+        "city": "pookiparambu",
+        "state": "kerala",
+        "postalCode": "673638",
+        "phone": "23456789099"
+      },
+      "items": [
+        {
+          "id": "1",
+          "name": "AURAFIT Performance T-Shirt",
+          "category": "men",
+          "price": 1299,
+          "image": "/images/products/performance-tshirt.jpg",
+          "description": "Lightweight performance training t-shirt.",
+          "stock": 25,
+          "featured": true,
+          "size": "M",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 1299,
+      "shippingFee": 99,
+      "total": 1398,
+      "paymentMethod": "upi",
+      "status": "Processing",
+      "createdAt": "2026-11-25T04:49:35.558Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

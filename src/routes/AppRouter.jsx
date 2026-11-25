@@ -10,6 +10,10 @@ import Wishlist from '../pages/Wishlist';
 import MyOrders from '../pages/MyOrders';
 import { ProtectedRoute, PublicOnlyRoute } from './ProtectedRoute';
 
+import AdminProtectedRoute from '../admin/routes/AdminProtectedRoute';
+import Dashboard from '../admin/pages/Dashboard';
+
+
 function AppRouter() {
     return (
         <Routes>
@@ -69,6 +73,12 @@ function AppRouter() {
                     </ProtectedRoute>
                 }
             />
+
+
+            {/* Admin Routes */}
+            <Route element={<AdminProtectedRoute />}>
+                <Route path="/admin" element={<Dashboard />} />
+            </Route>
         </Routes>
     );
 }

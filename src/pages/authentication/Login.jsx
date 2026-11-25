@@ -45,7 +45,13 @@ function Login() {
         try {
             const loggedInUser = await loginUser(formData.email, formData.password);
             dispatch(loginSuccess(loggedInUser));
-            navigate(targetPath, { replace: true });
+            if(loggedInUser.role==="admin"){
+                navigate("/admin",{replace:true})
+            }
+            else{
+                navigate(targetPath, { replace: true });
+            }
+
         } catch (err) {
             setError(err.message || "Invalid email or password");
         } finally {
