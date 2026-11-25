@@ -103,7 +103,7 @@
   ],
   "users": [
     {
-      "id": "admin-001",
+      "id": "admin",
       "name": "AURAFIT Admin",
       "email": "admin@aurafit.com",
       "password": "admin123",
