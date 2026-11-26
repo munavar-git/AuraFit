@@ -47,7 +47,7 @@
       "price": 1199,
       "image": "/images/products/gym-bag.png",
       "description": "Spacious gym bag for everyday training.",
-      "stock": 15,
+      "stock": 5,
       "featured": true
     },
     {
@@ -67,7 +67,7 @@
       "price": 499,
       "image": "/images/products/Short 2 en 1.jpg",
       "description": "Premium hoodie for training and casual wear.",
-      "stock": 30,
+      "stock": 9,
       "featured": true
     },
     {
@@ -432,7 +432,7 @@
       "shippingFee": 99,
       "total": 498,
       "paymentMethod": "cod",
-      "status": "Processing",
+      "status": "Delivered",
       "createdAt": "2026-11-17T10:06:20.920Z"
     },
     {
