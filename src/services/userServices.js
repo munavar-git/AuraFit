@@ -51,3 +51,36 @@ export async function loginUser(email, password) {
     const {password:_,...safeUser} = user
     return safeUser;
 }
+
+
+export async function getUsers() {
+    const response = await axios.get(api_url, {
+        params: {
+            role: "user"
+        }
+    });
+
+    return response.data.map(user => ({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        isBlocked: user.isBlocked
+    }));
+}
+
+export async function updateUserStatus(id, isBlocked) {
+    const response = await axios.patch(`${api_url}/${id}`, {
+        isBlocked
+    });
+
+    const user = response.data;
+
+    return {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        isBlocked: user.isBlocked
+    };
+}

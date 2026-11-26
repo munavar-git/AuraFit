@@ -14,7 +14,7 @@
       "id": "2",
       "name": "AURAFIT Women's Essential Quarter-Zip Training Top",
       "category": "women",
-      "price": 1599,
+      "price": 599,
       "image": "/images/products/AURAFIT Women's Essential Quarter-Zip Training Top.jpg",
       "description": "comfortable and confident through every workout with the AURAFIT Women's Essential Quarter-Zip Training Top.",
       "stock": 18,
@@ -99,6 +99,16 @@
       "description": "Premium hoodie for training and casual wear.",
       "stock": 30,
       "featured": false
+    },
+    {
+      "name": "workout black gloves",
+      "category": "accessories",
+      "price": 499,
+      "stock": 25,
+      "image": "/images/products/gloves.jpg",
+      "description": "Engineered for serious training, these gym gloves feature a padded, anti-slip palm that grips heavy iron without the burn",
+      "featured": false,
+      "id": "JNIgkx_3o_E"
     }
   ],
   "users": [
@@ -185,15 +195,9 @@
       "password": "123123",
       "cart": [],
       "wishlist": [],
-      "id": "ZTjiJL5dbp8"
-    },
-    {
-      "name": "munavar",
-      "email": "mun@gmail.com",
-      "password": "123456",
-      "cart": [],
-      "wishlist": [],
-      "id": "A2yJ9fXMaF8"
+      "id": "ZTjiJL5dbp8",
+      "role": "user",
+      "isBlocked": false
     }
   ],
   "orders": [
@@ -227,7 +231,7 @@
       "shippingFee": 0,
       "total": 4797,
       "paymentMethod": "upi",
-      "status": "Processing",
+      "status": "Shipped",
       "createdAt": "2026-11-17T04:54:26.757Z"
     },
     {
@@ -362,7 +366,7 @@
       "shippingFee": 0,
       "total": 5995,
       "paymentMethod": "card",
-      "status": "Processing",
+      "status": "Confirmed",
       "createdAt": "2026-11-17T06:07:03.359Z"
     },
     {
@@ -395,7 +399,7 @@
       "shippingFee": 99,
       "total": 897,
       "paymentMethod": "cod",
-      "status": "Processing",
+      "status": "Cancelled",
       "createdAt": "2026-11-17T09:35:07.116Z"
     },
     {
@@ -461,41 +465,8 @@
       "shippingFee": 0,
       "total": 3198,
       "paymentMethod": "cod",
-      "status": "Processing",
+      "status": "Cancelled",
       "createdAt": "2026-11-23T06:04:31.551Z"
-    },
-    {
-      "id": "qGPAzmLm7ao",
-      "userId": "A2yJ9fXMaF8",
-      "customerName": "rida",
-      "customerEmail": "rida@gmail.com",
-      "shippingAddress": {
-        "address": "kinfra kakanjeri",
-        "city": "pookiparambu",
-        "state": "kerala",
-        "postalCode": "673638",
-        "phone": "23456789099"
-      },
-      "items": [
-        {
-          "id": "1",
-          "name": "AURAFIT Performance T-Shirt",
-          "category": "men",
-          "price": 1299,
-          "image": "/images/products/performance-tshirt.jpg",
-          "description": "Lightweight performance training t-shirt.",
-          "stock": 25,
-          "featured": true,
-          "size": "M",
-          "quantity": 1
-        }
-      ],
-      "subtotal": 1299,
-      "shippingFee": 99,
-      "total": 1398,
-      "paymentMethod": "upi",
-      "status": "Processing",
-      "createdAt": "2026-11-25T04:49:35.558Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

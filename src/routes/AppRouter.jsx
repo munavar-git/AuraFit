@@ -12,8 +12,13 @@ import { ProtectedRoute, PublicOnlyRoute } from './ProtectedRoute';
 
 import AdminProtectedRoute from '../admin/routes/AdminProtectedRoute';
 import Dashboard from '../admin/pages/Dashboard';
-
-
+import AdminLayout from '../admin/components/AdminLayout';
+import AdminProducts from '../admin/pages/Products';
+import AddProduct from "../admin/pages/AddProduct";
+import EditProduct from "../admin/pages/EditProduct";
+import AdminUsers from "../admin/pages/Users";
+import AdminOrders from "../admin/pages/Orders";
+import OrderDetails from "../admin/pages/OrderDetails";
 function AppRouter() {
     return (
         <Routes>
@@ -76,8 +81,45 @@ function AppRouter() {
 
 
             {/* Admin Routes */}
+            {/* Admin Routes */}
             <Route element={<AdminProtectedRoute />}>
-                <Route path="/admin" element={<Dashboard />} />
+
+                <Route path="/admin" element={<AdminLayout />}>
+
+                    <Route index element={<Dashboard />} />
+
+                    <Route
+                        path="products"
+                        element={<AdminProducts />}
+                    />
+
+                    <Route
+                        path="products/add"
+                        element={<AddProduct />}
+                    />
+
+                    <Route
+                        path="products/edit/:id"
+                        element={<EditProduct />}
+                    />
+
+                    <Route
+                        path="users"
+                        element={<AdminUsers />}
+                    />
+
+                    <Route
+                        path="orders"
+                        element={<AdminOrders />}
+                    />
+
+                    <Route
+                        path="orders/:id"
+                        element={<OrderDetails />}
+                    />
+
+                </Route>
+
             </Route>
         </Routes>
     );
