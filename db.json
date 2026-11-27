@@ -109,6 +109,16 @@
       "description": "Engineered for serious training, these gym gloves feature a padded, anti-slip palm that grips heavy iron without the burn",
       "featured": false,
       "id": "JNIgkx_3o_E"
+    },
+    {
+      "name": "performance crew socks",
+      "category": "accessories",
+      "price": 399,
+      "stock": 30,
+      "image": "/images/products/performance crew socks.jpg",
+      "description": "Extend to or above the knee, often used for formal dress attire, compression support, or extra warmth in cold weather.",
+      "featured": false,
+      "id": "kS5Scp6qQZo"
     }
   ],
   "users": [
@@ -119,7 +129,20 @@
       "password": "admin123",
       "role": "admin",
       "isBlocked": false,
-      "cart": [],
+      "cart": [
+        {
+          "name": "performance crew socks",
+          "category": "accessories",
+          "price": 399,
+          "stock": 30,
+          "image": "/images/products/performance crew socks.jpg",
+          "description": "Extend to or above the knee, often used for formal dress attire, compression support, or extra warmth in cold weather.",
+          "featured": false,
+          "id": "kS5Scp6qQZo",
+          "size": "M",
+          "quantity": 1
+        }
+      ],
       "wishlist": []
     },
     {
