@@ -117,6 +117,14 @@ function Footer() {
 
                                 <li>
                                     <Link
+                                        to="/profile"
+                                        className="hover:text-black transition-colors"
+                                    >
+                                        Profile
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
                                         to="/orders"
                                         className="hover:text-black transition-colors"
                                     >

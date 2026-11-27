@@ -8,8 +8,12 @@ export async function createOrder(orderData) {
 }
 
 export async function getUserOrders(userId) {
+    if (!userId) {
+        throw new Error("User ID is required");
+    }
+
     const response = await axios.get(api_url, {
-        params: userId ? { userId } : {}
+        params: { userId }
     });
 
     return response.data;
@@ -32,3 +36,4 @@ export async function updateOrderStatus(id, status) {
 
     return response.data;
 }
+

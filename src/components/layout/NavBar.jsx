@@ -230,6 +230,17 @@ function Navbar() {
                                             </div>
 
                                             <Link
+                                                to="/profile"
+                                                onClick={() =>
+                                                    setIsUserMenuOpen(false)
+                                                }
+                                                className="block px-4 py-2 hover:bg-gray-50 font-medium"
+                                            >
+                                                <i className="ri-user-line mr-2"></i>
+                                                My Profile
+                                            </Link>
+
+                                            <Link
                                                 to="/orders"
                                                 onClick={() =>
                                                     setIsUserMenuOpen(false)
@@ -442,6 +453,18 @@ function Navbar() {
                                     )}
 
                                 </Link>
+
+                                {isAuthenticated && (
+                                    <Link
+                                        to="/profile"
+                                        onClick={() =>
+                                            setIsMobileMenuOpen(false)
+                                        }
+                                        className="hover:text-gray-500 transition"
+                                    >
+                                        My Profile
+                                    </Link>
+                                )}
 
                                 <Link
                                     to="/orders"

@@ -77,7 +77,7 @@
       "price": 1499,
       "image": "/images/products/AURAFIT Women's gymbag.jpg",
       "description": "Premium hoodie for training and casual wear.",
-      "stock": 30,
+      "stock": 29,
       "featured": true
     },
     {
@@ -524,7 +524,7 @@
       ],
       "id": "Ve55P4kJqlk",
       "role": "user",
-      "isBlocked": false
+      "isBlocked": true
     },
     {
       "name": "amna liya",
@@ -537,14 +537,32 @@
       "isBlocked": false
     },
     {
-      "name": "munavar",
-      "email": "ali@gmail.com",
-      "password": "123123",
+      "name": "munavarali",
+      "email": "munavarali@gmail.com",
+      "password": "asdfasdf",
       "cart": [],
       "wishlist": [],
       "id": "ZTjiJL5dbp8",
       "role": "user",
-      "isBlocked": false
+      "isBlocked": false,
+      "addresses": [
+        {
+          "id": "81dcfb2a-e7eb-4121-b6dd-e09265ceb6c3",
+          "address": "negilkundu house",
+          "city": "kondotty",
+          "state": "kerala",
+          "postalCode": "673638",
+          "phone": "9400613286"
+        },
+        {
+          "id": "104458bc-8686-4ecc-a56e-3b10e58cb33a",
+          "address": "kinfra kakanjeri",
+          "city": "kozhikode",
+          "state": "kerala",
+          "postalCode": "673634",
+          "phone": "9400613286"
+        }
+      ]
     }
   ],
   "orders": [
@@ -943,9 +961,42 @@
       "shippingFee": 99,
       "total": 1298,
       "paymentMethod": "cod",
-      "status": "Processing",
+      "status": "Confirmed",
       "createdAt": "2026-11-26T18:33:55.270Z",
       "id": "ZT9w5tmItSc"
+    },
+    {
+      "userId": "ZTjiJL5dbp8",
+      "customerName": "munavarali",
+      "customerEmail": "munavarali@gmail.com",
+      "shippingAddress": {
+        "address": "negilkundu house",
+        "city": "kondotty",
+        "state": "kerala",
+        "postalCode": "673638",
+        "phone": "9400613286"
+      },
+      "items": [
+        {
+          "id": "8",
+          "name": "AURAFIT Women's gymbag",
+          "category": "accessories",
+          "price": 1499,
+          "image": "/images/products/AURAFIT Women's gymbag.jpg",
+          "description": "Premium hoodie for training and casual wear.",
+          "stock": 30,
+          "featured": true,
+          "size": "L",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 1499,
+      "shippingFee": 99,
+      "total": 1598,
+      "paymentMethod": "cod",
+      "status": "Processing",
+      "createdAt": "2026-11-27T12:54:59.040Z",
+      "id": "yzM3cYqi5BM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

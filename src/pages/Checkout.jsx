@@ -1,9 +1,11 @@
 import { useState, useRef } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import Navbar from "../components/layout/NavBar";
 import Footer from "../components/layout/Footer";
 import { createOrder } from "../services/orderService";
+import { getUserById } from "../services/userServices";
 import { useCart } from "../hooks/useCart";
 
 import {
@@ -11,26 +13,47 @@ import {
     updateProduct
 } from "../services/productService";
 
+const addressFieldNames = new Set([
+    "phone",
+    "address",
+    "city",
+    "state",
+    "postalCode"
+]);
+
 function Checkout() {
     const navigate = useNavigate();
 
     const { cart: cartItems, clearCart } = useCart();
     const user = useSelector((state) => state.auth.user);
 
+    const { data: userProfile } = useQuery({
+        queryKey: ["user", user?.id],
+        queryFn: () => getUserById(user.id),
+        enabled: Boolean(user?.id)
+    });
+
+    const savedAddresses = userProfile?.addresses ?? user?.addresses ?? [];
+    const defaultSavedAddress = user?.addresses?.[0] || null;
+
     const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const shippingFee = subtotal > 1500 ? 0 : 99;
     const finalTotal = subtotal + shippingFee;
 
-    const [formData, setFormData] = useState({
+    const [selectedAddressId, setSelectedAddressId] = useState(
+        () => defaultSavedAddress?.id || null
+    );
+
+    const [formData, setFormData] = useState(() => ({
         fullName: user?.name || "",
         email: user?.email || "",
-        phone: "",
-        address: "",
-        city: "",
-        state: "",
-        postalCode: "",
+        phone: defaultSavedAddress?.phone || "",
+        address: defaultSavedAddress?.address || "",
+        city: defaultSavedAddress?.city || "",
+        state: defaultSavedAddress?.state || "",
+        postalCode: defaultSavedAddress?.postalCode || "",
         paymentMethod: "cod"
-    });
+    }));
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [orderSuccess, setOrderSuccess] = useState(null);
@@ -40,9 +63,36 @@ function Checkout() {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
+        if (addressFieldNames.has(name)) {
+            setSelectedAddressId(null);
+        }
         setFormData(prev => ({
             ...prev,
             [name]: value
+        }));
+    };
+
+    const handleSelectAddress = (saved) => {
+        setSelectedAddressId(saved.id);
+        setFormData(prev => ({
+            ...prev,
+            phone: saved.phone || "",
+            address: saved.address || "",
+            city: saved.city || "",
+            state: saved.state || "",
+            postalCode: saved.postalCode || ""
+        }));
+    };
+
+    const handleClearAddress = () => {
+        setSelectedAddressId(null);
+        setFormData(prev => ({
+            ...prev,
+            phone: "",
+            address: "",
+            city: "",
+            state: "",
+            postalCode: ""
         }));
     };
 
@@ -268,9 +318,71 @@ function Checkout() {
                     <form onSubmit={handleSubmitOrder} className="lg:col-span-7 flex flex-col gap-8">
                         {/* Delivery Address */}
                         <div className="bg-white p-6 md:p-8 rounded-2xl border border-gray-200">
-                            <h2 className="text-lg font-bold uppercase tracking-wider mb-6 flex items-center gap-2">
-                                <i className="ri-map-pin-line text-xl"></i> Shipping Address
-                            </h2>
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+                                <h2 className="text-lg font-bold uppercase tracking-wider flex items-center gap-2">
+                                    <i className="ri-map-pin-line text-xl"></i> Shipping Address
+                                </h2>
+
+                                <Link
+                                    to="/profile"
+                                    className="text-xs font-semibold underline text-gray-600 hover:text-black"
+                                >
+                                    Manage saved addresses
+                                </Link>
+                            </div>
+
+                            {savedAddresses.length > 0 && (
+                                <div className="mb-6 pb-6 border-b border-gray-100">
+                                    <div className="flex items-center justify-between mb-3">
+                                        <p className="text-xs uppercase font-bold text-gray-600 tracking-wider">
+                                            Saved Addresses
+                                        </p>
+
+                                        {selectedAddressId && (
+                                            <button
+                                                type="button"
+                                                onClick={handleClearAddress}
+                                                className="text-xs font-semibold text-gray-500 hover:text-black underline"
+                                            >
+                                                Use a different address
+                                            </button>
+                                        )}
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        {savedAddresses.map((saved) => {
+                                            const isSelected = selectedAddressId === saved.id;
+                                            return (
+                                                <button
+                                                    key={saved.id}
+                                                    type="button"
+                                                    onClick={() => handleSelectAddress(saved)}
+                                                    className={`text-left p-4 rounded-xl border transition ${
+                                                        isSelected
+                                                            ? "border-black bg-gray-50"
+                                                            : "border-gray-200 hover:border-gray-400"
+                                                    }`}
+                                                >
+                                                    <div className="flex items-start justify-between gap-2">
+                                                        <p className="font-semibold text-sm text-gray-900 line-clamp-1">
+                                                            {saved.address}
+                                                        </p>
+                                                        {isSelected && (
+                                                            <i className="ri-checkbox-circle-fill text-black text-base shrink-0"></i>
+                                                        )}
+                                                    </div>
+                                                    <p className="text-xs text-gray-500 mt-1">
+                                                        {saved.city}, {saved.state} - {saved.postalCode}
+                                                    </p>
+                                                    <p className="text-xs text-gray-600 mt-1">
+                                                        {saved.phone}
+                                                    </p>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            )}
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="md:col-span-2">

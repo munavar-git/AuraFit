@@ -21,10 +21,13 @@ export async function registerUser(userData) {
     role: "user",
     isBlocked: false,
     cart: [],
-    wishlist: []
-});
+    wishlist: [],
+    addresses: []
+})
 
-    return response.data;
+const { password, ...safeUser } = response.data
+
+return safeUser
 }
 
 export async function loginUser(email, password) {
@@ -91,4 +94,44 @@ export async function getUserById(id) {
     const { password, ...safeUser } = response.data;
 
     return safeUser;
+}
+
+export async function updatePassword(id, currentPassword, newPassword) {
+    const response = await axios.get(`${api_url}/${id}`)
+
+    if (response.data.password !== currentPassword) {
+        throw new Error("Incorrect current password")
+    }
+
+    await axios.patch(`${api_url}/${id}`, {
+        password: newPassword
+    })
+
+    return true
+}
+
+
+export async function updateUserById(id, data) {
+    if (data.email) {
+        const response = await axios.get(api_url, {
+            params: { email: data.email }
+        })
+
+        const emailExists = response.data.some(
+            user => String(user.id) !== String(id)
+        )
+
+        if (emailExists) {
+            throw new Error("Email already exists")
+        }
+    }
+
+    const response = await axios.patch(
+        `${api_url}/${id}`,
+        data
+    )
+
+    const { password, ...safeUser } = response.data
+
+    return safeUser
 }

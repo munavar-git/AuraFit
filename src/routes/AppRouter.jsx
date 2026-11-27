@@ -10,7 +10,8 @@ import Checkout from '../pages/Checkout';
 import Wishlist from '../pages/Wishlist';
 import MyOrders from '../pages/MyOrders';
 import { ProtectedRoute, PublicOnlyRoute } from './ProtectedRoute';
-
+import Profile from "../pages/Profile";
+import Notfound from "../pages/NotFound";
 
 import AdminProtectedRoute from '../admin/routes/AdminProtectedRoute';
 import Dashboard from '../admin/pages/Dashboard';
@@ -92,6 +93,15 @@ function AppRouter() {
                 }
             />
 
+            <Route
+                path="/profile"
+                element={
+                    <ProtectedRoute>
+                        <Profile />
+                    </ProtectedRoute>
+                }
+            />
+
 
             {/* Admin Routes */}
             {/* Admin Routes */}
@@ -134,6 +144,7 @@ function AppRouter() {
                 </Route>
 
             </Route>
+            <Route path="*" element={<Notfound />} />
         </Routes>
     );
 }

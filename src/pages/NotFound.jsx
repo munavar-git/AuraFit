@@ -19,7 +19,7 @@ function Notfound() {
           </p>
           <button
             className=" w-[150px]  bg-brown-200 bg-[#1F4D3A] rounded-md  mt-2 sm:mt-4 text-white font-medium px-2 py-2 text-xs sm:text-lg mt-7"
-            onClick={() => navigate("/shop")}
+            onClick={() => navigate("/Products")}
           >
             Back to home
           </button>
