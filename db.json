@@ -119,6 +119,366 @@
       "description": "Extend to or above the knee, often used for formal dress attire, compression support, or extra warmth in cold weather.",
       "featured": false,
       "id": "kS5Scp6qQZo"
+    },
+    {
+      "name": "Quarter-Zip Training Top",
+      "category": "women",
+      "price": 1499,
+      "stock": 29,
+      "image": "/images/products/Quarter-Zip Training Top.jpg",
+      "description": "Quarter-Zip Training Tops are versatile athletic layers designed for warm-ups, cool-downs, and intense training sessions, featuring a 1/4 zip closure to regulate airflow and ventilation",
+      "featured": false,
+      "id": "hdKLAAYV9QA"
+    },
+    {
+      "name": "traininig-trackpants",
+      "category": "women",
+      "price": 1399,
+      "stock": 35,
+      "image": "/images/products/traininig-trackpants.jpg",
+      "description": "built to keep you dry, comfortable, and distraction-free through every session. ⁠ The lightweight poly-spandex fabric (92% Polyester / 8% Elastane) wicks sweat away via quick-dry moisture-wicking technology",
+      "featured": false,
+      "id": "wZax-m0l72k"
+    },
+    {
+      "name": "gym bag white",
+      "category": "accessories",
+      "price": 1699,
+      "stock": 26,
+      "image": "/images/products/gym bag white.jpg",
+      "description": "Built for daily training, this gym duffel bag keeps your gear organized, your shoes ventilated, and your wet kit separated from clean clothes. ⁠ The 600D polyester shell (or 900D nylon for heavier-duty models) resists abrasion and water, while a PU-coated base protects against wet floors and locker-room spills.",
+      "featured": false,
+      "id": "qbHPpRiIhvQ"
+    },
+    {
+      "name": "shorts 2 in 1 -pink",
+      "category": "women",
+      "price": 799,
+      "stock": 24,
+      "image": "/images/products/shorts 2 in 1 -pink.jpg",
+      "description": "Whether you’re just ticking off your daily miles or training for a marathon, our running collection keeps you going with breathable, sweat-wicking fabrics, soft brushed linings and reflective details to keep you safe.",
+      "featured": false,
+      "id": "utYAf3R6wik"
+    },
+    {
+      "name": "vest white",
+      "category": "men",
+      "price": 999,
+      "stock": 25,
+      "image": "/images/products/vest white.jpg",
+      "description": "Reliable staples you’ll wear again and again with fundamental performance tech that keeps you in the zone.",
+      "featured": false,
+      "id": "q-HJqjfzTdc"
+    },
+    {
+      "name": "Training Oversized Boxy Sweatshirt",
+      "category": "women",
+      "price": 1799,
+      "stock": 30,
+      "image": "/images/products/Training Oversized Sweatshirt.webp",
+      "description": "Designed for any kind of training, including lifting and studio. This sweatshirt is oversized, midi length and made from soft fleece fabric.",
+      "featured": false,
+      "id": "GM1iuphsrOc"
+    },
+    {
+      "id": "brand-demo-men-01",
+      "name": "Crest Oversized Hoodie - Heavy Blue",
+      "category": "men",
+      "price": 2199,
+      "description": "A roomy blue pullover hoodie for warm-ups and casual layering.",
+      "stock": 13,
+      "featured": true,
+      "image": "/images/products/brand-demo/brand-demo-men-01.jpg"
+    },
+    {
+      "id": "brand-demo-men-02",
+      "name": "Arrival T-Shirt - Black",
+      "category": "men",
+      "price": 1099,
+      "description": "A black short-sleeve training shirt with a classic crew neckline.",
+      "stock": 14,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-men-02.jpg"
+    },
+    {
+      "id": "brand-demo-men-03",
+      "name": "Campus Crest Oversized Pants - Black",
+      "category": "men",
+      "price": 1999,
+      "description": "Relaxed black training trousers with a roomy leg for casual wear.",
+      "stock": 15,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-men-03.jpg"
+    },
+    {
+      "id": "brand-demo-men-04",
+      "name": "Crest Oversized Hoodie - Espresso Brown",
+      "category": "men",
+      "price": 2199,
+      "description": "A brown oversized hoodie for layering before and after workouts.",
+      "stock": 16,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-men-04.jpg"
+    },
+    {
+      "id": "brand-demo-men-05",
+      "name": "Arrival 5-inch Shorts - Heavy Blue",
+      "category": "men",
+      "price": 1199,
+      "description": "Blue slim-fit shorts with a short inseam for gym sessions.",
+      "stock": 17,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-men-05.jpg"
+    },
+    {
+      "id": "brand-demo-men-06",
+      "name": "Running 5-inch Shorts - Black",
+      "category": "men",
+      "price": 1499,
+      "description": "Black running shorts for a simple, sporty training outfit.",
+      "stock": 18,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-men-06.jpg"
+    },
+    {
+      "id": "brand-demo-men-07",
+      "name": "Crest Straight Leg Joggers - Espresso Brown",
+      "category": "men",
+      "price": 1899,
+      "description": "Brown straight-leg joggers for relaxed everyday sportswear.",
+      "stock": 19,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-men-07.jpg"
+    },
+    {
+      "id": "brand-demo-men-08",
+      "name": "Campus Crest Cuffed Pants - Black",
+      "category": "men",
+      "price": 1999,
+      "description": "Black cuffed training trousers with a casual athletic silhouette.",
+      "stock": 20,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-men-08.jpg"
+    },
+    {
+      "id": "brand-demo-men-09",
+      "name": "Crest Tapered Joggers - Black",
+      "category": "men",
+      "price": 1799,
+      "description": "Black slim-fit joggers that taper toward the ankle.",
+      "stock": 21,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-men-09.jpg"
+    },
+    {
+      "id": "brand-demo-men-10",
+      "name": "Sport Hybrid 6-inch Shorts - Black",
+      "category": "men",
+      "price": 1599,
+      "description": "Black athletic shorts with a slim silhouette for training.",
+      "stock": 22,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-men-10.jpg"
+    },
+    {
+      "id": "brand-demo-women-01",
+      "name": "Twist Front Sports Bra - Black",
+      "category": "women",
+      "price": 1299,
+      "description": "Black sports bra with a twist-front detail for workout styling.",
+      "stock": 13,
+      "featured": true,
+      "image": "/images/products/brand-demo/brand-demo-women-01.jpg"
+    },
+    {
+      "id": "brand-demo-women-02",
+      "name": "Soft Sculpt Leggings - Black",
+      "category": "women",
+      "price": 1799,
+      "description": "Black fitted leggings with a streamlined silhouette for training.",
+      "stock": 14,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-women-02.jpg"
+    },
+    {
+      "id": "brand-demo-women-03",
+      "name": "Vital Seamless Shorts - Black Marl",
+      "category": "women",
+      "price": 1199,
+      "description": "Close-fitting black marl workout shorts for pairing with sports bras or tees.",
+      "stock": 15,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-women-03.jpg"
+    },
+    {
+      "id": "brand-demo-women-04",
+      "name": "Training Straight Leg Leggings - Black",
+      "category": "women",
+      "price": 1599,
+      "description": "Black straight-leg leggings for an understated athletic look.",
+      "stock": 16,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-women-04.jpg"
+    },
+    {
+      "id": "brand-demo-women-05",
+      "name": "Vital Sweetheart Neck Crop Top - Black Marl",
+      "category": "women",
+      "price": 1499,
+      "description": "A cropped black marl top with a sweetheart neckline.",
+      "stock": 17,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-women-05.jpg"
+    },
+    {
+      "id": "brand-demo-women-06",
+      "name": "Vital Seamless Midi Zip Pullover - Black Marl",
+      "category": "women",
+      "price": 1999,
+      "description": "A fitted black marl zip-neck pullover for layering.",
+      "stock": 18,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-women-06.jpg"
+    },
+    {
+      "id": "brand-demo-women-07",
+      "name": "Everyday Racerback Tank - White",
+      "category": "women",
+      "price": 1099,
+      "description": "White racerback workout tank with a clean athletic cut.",
+      "stock": 19,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-women-07.jpg"
+    },
+    {
+      "id": "brand-demo-women-08",
+      "name": "Lift Seamless High-Rise Shorts - Calm Pink",
+      "category": "women",
+      "price": 1399,
+      "description": "Pink high-rise training shorts with a close-fitting shape.",
+      "stock": 20,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-women-08.jpg"
+    },
+    {
+      "id": "brand-demo-women-09",
+      "name": "Soft Sculpt Zip Jacket - Black",
+      "category": "women",
+      "price": 2299,
+      "description": "A fitted black zip-front jacket for athletic layering.",
+      "stock": 21,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-women-09.jpg"
+    },
+    {
+      "id": "brand-demo-women-10",
+      "name": "Everyday Wide Neck Long Sleeve Top - Black",
+      "category": "women",
+      "price": 1299,
+      "description": "Black long-sleeve activewear top with a wide neckline.",
+      "stock": 22,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-women-10.jpg"
+    },
+    {
+      "id": "brand-demo-accessories-01",
+      "name": "Lever Lifting Belt - Black and Red",
+      "category": "accessories",
+      "price": 3499,
+      "description": "A black and red lever-style belt for strength-training sessions.",
+      "stock": 13,
+      "featured": true,
+      "image": "/images/products/brand-demo/brand-demo-accessories-01.jpg"
+    },
+    {
+      "id": "brand-demo-accessories-02",
+      "name": "Relaxed Cap - Zone Blue",
+      "category": "accessories",
+      "price": 799,
+      "description": "A blue sports cap for everyday athletic outfits.",
+      "stock": 14,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-accessories-02.jpg"
+    },
+    {
+      "id": "brand-demo-accessories-03",
+      "name": "Essentials Tote - Strength Pink",
+      "category": "accessories",
+      "price": 999,
+      "description": "A pink and white tote for carrying everyday gym essentials.",
+      "stock": 15,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-accessories-03.jpg"
+    },
+    {
+      "id": "brand-demo-accessories-04",
+      "name": "Essentials Duffle Bag - Soft White",
+      "category": "accessories",
+      "price": 1999,
+      "description": "A light-colored duffle for organizing workout gear.",
+      "stock": 16,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-accessories-04.jpg"
+    },
+    {
+      "id": "brand-demo-accessories-05",
+      "name": "Sports Bottle With Straw - Tranquil Blue",
+      "category": "accessories",
+      "price": 699,
+      "description": "A blue sports bottle with a straw-style drinking lid.",
+      "stock": 17,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-accessories-05.jpg"
+    },
+    {
+      "id": "brand-demo-accessories-06",
+      "name": "Trainer Socks 6 Pack - White",
+      "category": "accessories",
+      "price": 899,
+      "description": "A six-pack of white trainer socks for athletic shoes.",
+      "stock": 18,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-accessories-06.jpg"
+    },
+    {
+      "id": "brand-demo-accessories-07",
+      "name": "Cotton Lifting Straps - Lifestyle Brown",
+      "category": "accessories",
+      "price": 599,
+      "description": "Brown cotton lifting straps for use during pulling exercises.",
+      "stock": 19,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-accessories-07.jpg"
+    },
+    {
+      "id": "brand-demo-accessories-08",
+      "name": "Active Backpack - Black",
+      "category": "accessories",
+      "price": 1699,
+      "description": "A black athletic backpack for carrying training and daily essentials.",
+      "stock": 20,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-accessories-08.jpg"
+    },
+    {
+      "id": "brand-demo-accessories-09",
+      "name": "Knee Sleeves 7mm - Black",
+      "category": "accessories",
+      "price": 1499,
+      "description": "Black seven-millimeter knee sleeves for strength-training outfits.",
+      "stock": 21,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-accessories-09.jpg"
+    },
+    {
+      "id": "brand-demo-accessories-10",
+      "name": "Ankle Straps - Black",
+      "category": "accessories",
+      "price": 699,
+      "description": "Black ankle straps for compatible cable-machine exercises.",
+      "stock": 22,
+      "featured": false,
+      "image": "/images/products/brand-demo/brand-demo-accessories-10.jpg"
     }
   ],
   "users": [

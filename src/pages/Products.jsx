@@ -6,40 +6,60 @@ import {
     useNavigate,
     useLocation
 } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
 
 import Navbar from "../components/layout/NavBar";
 import Footer from "../components/layout/Footer";
 import { useWishlist } from "../hooks/useWishlist";
 
+const categories = [
+    { label: "All", value: "all" },
+    { label: "Men", value: "men" },
+    { label: "Women", value: "women" },
+    { label: "Accessories", value: "accessories" }
+];
+
 function Products() {
+
     const [searchParams, setSearchParams] = useSearchParams();
     const [sort, setSort] = useState("default");
+
+    // Infinite Scroll
+    const [visibleCount, setVisibleCount] = useState(8);
+    const loadMoreRef = useRef(null);
 
     const navigate = useNavigate();
     const location = useLocation();
 
-    const { isAuthenticated } = useSelector(state => state.auth);
+    const { user, isAuthenticated } = useSelector(
+        state => state.auth
+    );
+
     const { isInWishlist, toggleWishlist } = useWishlist();
 
     // URL Parameters
-    const category = searchParams.get("category")?.toLowerCase() || "all";
+
+    const category =
+        searchParams.get("category")?.toLowerCase() || "all";
 
     const search = searchParams.get("search")?.trim() || "";
     const searchTerm = search.toLowerCase();
 
     // Fetch Products
+
     const {
         data: products = [],
-        isLoading,
-        isError
+        isPending,
+        isError,
+        refetch
     } = useQuery({
         queryKey: ["products"],
         queryFn: getProducts
     });
 
     // Category Change
+
     const handleCategoryChange = (selectedCategory) => {
         const nextParams = new URLSearchParams(searchParams);
 
@@ -53,6 +73,7 @@ function Products() {
     };
 
     // Clear Search
+
     const handleClearSearch = () => {
         const nextParams = new URLSearchParams(searchParams);
 
@@ -61,13 +82,16 @@ function Products() {
         setSearchParams(nextParams);
     };
 
-    // Reset All Filters
+    // Reset Filters
+
     const handleResetFilters = () => {
         setSearchParams({});
         setSort("default");
+        setVisibleCount(8);
     };
 
     // Wishlist
+
     const handleWishlistToggle = (product) => {
         if (!isAuthenticated) {
             navigate("/login", {
@@ -76,60 +100,17 @@ function Products() {
             return;
         }
 
+        if (user?.role === "admin") {
+            navigate("/admin");
+            return;
+        }
+
         toggleWishlist(product);
     };
 
-    // Loading State
-    if (isLoading) {
-        return (
-            <div className="min-h-screen flex flex-col justify-between">
+    // Filter Products
 
-                <Navbar />
-
-                <div className="flex-1 flex flex-col items-center justify-center py-20">
-
-                    <div className="w-10 h-10 border-4 border-black border-t-transparent rounded-full animate-spin mb-4"></div>
-
-                    <p className="text-gray-600 font-medium">
-                        Loading collection...
-                    </p>
-
-                </div>
-
-                <Footer />
-
-            </div>
-        );
-    }
-
-    // Error State
-    if (isError) {
-        return (
-            <div className="min-h-screen flex flex-col justify-between">
-
-                <Navbar />
-
-                <div className="flex-1 flex flex-col items-center justify-center py-20">
-
-                    <p className="text-red-500 font-semibold mb-2">
-                        Error loading products.
-                    </p>
-
-                    <p className="text-gray-500 text-sm">
-                        Please make sure the JSON Server is running.
-                    </p>
-
-                </div>
-
-                <Footer />
-
-            </div>
-        );
-    }
-
-    // Category and Search Filtering
     const filteredProducts = products.filter(product => {
-
         const matchesCategory =
             category === "all" ||
             product.category?.toLowerCase() === category;
@@ -142,7 +123,8 @@ function Products() {
         return matchesCategory && matchesSearch;
     });
 
-    // Sorting
+    // Sort Products
+
     const sortedProducts = [...filteredProducts];
 
     if (sort === "price-low-high") {
@@ -157,318 +139,569 @@ function Products() {
         );
     }
 
-    const categories = [
-        { label: "All", value: "all" },
-        { label: "Men", value: "men" },
-        { label: "Women", value: "women" },
-        { label: "Accessories", value: "accessories" }
-    ];
+    // Visible Products
+
+    const visibleProducts = sortedProducts.slice(
+        0,
+        visibleCount
+    );
+
+    const hasMoreProducts =
+        visibleCount < sortedProducts.length;
+
+    // Reset Infinite Scroll When Filters Change
+
+    useEffect(() => {
+        setVisibleCount(8);
+    }, [category, search, sort]);
+
+    // IntersectionObserver
+
+    useEffect(() => {
+        const element = loadMoreRef.current;
+
+        if (
+            !element ||
+            !hasMoreProducts ||
+            isPending ||
+            isError
+        ) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setVisibleCount(prev =>
+                        Math.min(prev + 8, sortedProducts.length)
+                    );
+                }
+            },
+            {
+                rootMargin: "100px"
+            }
+        );
+
+        observer.observe(element);
+
+        return () => observer.disconnect();
+
+    }, [
+        visibleCount,
+        sortedProducts.length,
+        hasMoreProducts,
+        category,
+        search,
+        sort,
+        isPending,
+        isError
+    ]);
+
+    // Dynamic Page Heading
+
+    const pageTitle = search
+        ? "SEARCH RESULTS."
+        : category === "men"
+            ? "MEN."
+            : category === "women"
+                ? "WOMEN."
+                : category === "accessories"
+                    ? "ACCESSORIES."
+                    : "THE COLLECTION.";
 
     return (
-        <div className="min-h-screen flex flex-col justify-between bg-white">
+        <div className="min-h-screen flex flex-col bg-white">
 
             <Navbar />
 
-            <div className="max-w-7xl mx-auto py-12 px-6 md:px-12 w-full flex-1">
+            <main className="flex-1">
 
-                {/* Page Header */}
+                {/* Collection Header */}
 
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <section className="bg-[#FAF9F6] border-b border-black/10">
 
-                    <div>
+                    <div className="max-w-7xl mx-auto px-6 md:px-12 py-10 md:py-16">
 
-                        <h1 className="text-3xl md:text-4xl font-black tracking-tight uppercase">
+                        {/* Breadcrumb */}
 
-                            {search ? "SEARCH RESULTS" : "OUR COLLECTION"}
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-8">
 
-                        </h1>
+                            <Link
+                                to="/"
+                                className="hover:text-black"
+                            >
+                                Home
+                            </Link>
 
-                        <p className="text-gray-500 mt-1">
+                            <i className="ri-arrow-right-s-line"></i>
 
-                            {search
-                                ? `Showing results for "${search}"`
-                                : "High-performance gear engineered to move"}
+                            <Link
+                                to="/products"
+                                className="hover:text-black"
+                            >
+                                Collection
+                            </Link>
 
-                        </p>
+                            {category !== "all" && (
+                                <>
+                                    <i className="ri-arrow-right-s-line"></i>
 
-                    </div>
-
-                    <p className="text-gray-600 text-sm font-medium">
-
-                        {filteredProducts.length}{" "}
-                        {filteredProducts.length === 1 ? "product" : "products"}
-
-                    </p>
-
-                </div>
-
-                {/* Active Search */}
-
-                {search && (
-
-                    <div className="flex items-center justify-between gap-3 bg-gray-50 border border-gray-200 p-4 mb-6">
-
-                        <div className="flex items-center gap-3 min-w-0">
-
-                            <i className="ri-search-line text-xl text-gray-500"></i>
-
-                            <p className="text-sm text-gray-600 truncate">
-
-                                Search:{" "}
-
-                                <span className="font-semibold text-black">
-                                    {search}
-                                </span>
-
-                            </p>
+                                    <span className="capitalize text-black">
+                                        {category}
+                                    </span>
+                                </>
+                            )}
 
                         </div>
 
-                        <button
-                            type="button"
-                            onClick={handleClearSearch}
-                            className="flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-black shrink-0"
-                        >
+                        <p className="text-xs tracking-[0.2em] font-medium text-gray-500 mb-4">
+                            AURAFIT / PERFORMANCE COLLECTION
+                        </p>
 
-                            Clear search
+                        <h1 className="font-anton text-[clamp(2.5rem,7vw,6rem)] leading-none break-words">
+                            {pageTitle}
+                        </h1>
 
-                            <i className="ri-close-line text-lg"></i>
-
-                        </button>
-
-                    </div>
-
-                )}
-
-                {/* Filters and Sorting */}
-
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-gray-100">
-
-                    {/* Category Filter Buttons */}
-
-                    <div className="flex flex-wrap gap-2">
-
-                        {categories.map(cat => (
-
-                            <button
-                                key={cat.value}
-                                onClick={() => handleCategoryChange(cat.value)}
-                                className={`px-5 py-2 text-sm font-semibold rounded-full transition-all ${
-                                    category === cat.value
-                                        ? "bg-black text-white shadow-sm"
-                                        : "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                                }`}
-                            >
-                                {cat.label}
-                            </button>
-
-                        ))}
-
-                    </div>
-
-                    {/* Sorting Dropdown */}
-
-                    <div className="flex items-center gap-2">
-
-                        <label
-                            htmlFor="sort"
-                            className="text-xs uppercase font-bold tracking-wider text-gray-500"
-                        >
-                            Sort By:
-                        </label>
-
-                        <select
-                            id="sort"
-                            value={sort}
-                            onChange={e => setSort(e.target.value)}
-                            className="border border-gray-300 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:border-black bg-white"
-                        >
-
-                            <option value="default">
-                                Default
-                            </option>
-
-                            <option value="price-low-high">
-                                Price: Low to High
-                            </option>
-
-                            <option value="price-high-low">
-                                Price: High to Low
-                            </option>
-
-                            <option value="name-a-z">
-                                Name: A to Z
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                </div>
-
-                {/* Product Results */}
-
-                {sortedProducts.length === 0 ? (
-
-                    /* Empty State */
-
-                    <div className="text-center py-20">
-
-                        <i className="ri-search-eye-line text-5xl text-gray-300 mb-4 block"></i>
-
-                        <h2 className="text-xl font-bold">
-                            No products found
-                        </h2>
-
-                        <p className="text-gray-500 text-sm mt-2">
+                        <p className="text-sm md:text-base text-gray-500 mt-5">
 
                             {search
-                                ? `No products match "${search}" with the selected filters.`
-                                : "No products found for the selected category."}
+                                ? `Showing results for "${search}"`
+                                : "Engineered for movement. Built for performance."
+                            }
 
                         </p>
 
-                        <button
-                            onClick={handleResetFilters}
-                            className="mt-6 px-6 py-3 bg-black text-white rounded-full text-sm font-semibold hover:bg-gray-800 transition"
-                        >
-                            RESET FILTERS
-                        </button>
+                    </div>
+
+                </section>
+
+                {/* Product Collection */}
+
+                <section className="max-w-7xl mx-auto px-6 md:px-12 pt-8 pb-20">
+
+                    {/* Filters and Sorting */}
+
+                    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200">
+
+                        {/* Categories */}
+
+                        <div className="flex flex-wrap items-center gap-5 md:gap-8">
+
+                            {categories.map(cat => (
+
+                                <button
+                                    key={cat.value}
+                                    type="button"
+                                    aria-pressed={category === cat.value}
+                                    onClick={() =>
+                                        handleCategoryChange(cat.value)
+                                    }
+                                    className={`pb-4 pt-2 text-xs md:text-sm font-bold uppercase tracking-wider border-b-2 transition-colors ${
+                                        category === cat.value
+                                            ? "border-black text-black"
+                                            : "border-transparent text-gray-500 hover:text-black"
+                                    }`}
+                                >
+                                    {cat.label}
+                                </button>
+
+                            ))}
+
+                        </div>
+
+                        {/* Sorting */}
+
+                        <div className="flex items-center gap-3 pb-3">
+
+                            <label
+                                htmlFor="sort"
+                                className="text-xs text-gray-500"
+                            >
+                                Sort by:
+                            </label>
+
+                            <select
+                                id="sort"
+                                value={sort}
+                                onChange={e => setSort(e.target.value)}
+                                className="bg-white border border-gray-300 px-3 py-2 text-xs md:text-sm font-medium cursor-pointer"
+                            >
+
+                                <option value="default">
+                                    Default
+                                </option>
+
+                                <option value="price-low-high">
+                                    Price: Low to High
+                                </option>
+
+                                <option value="price-high-low">
+                                    Price: High to Low
+                                </option>
+
+                                <option value="name-a-z">
+                                    Name: A to Z
+                                </option>
+
+                            </select>
+
+                        </div>
 
                     </div>
 
-                ) : (
+                    {/* Product Count and Active Filters */}
 
-                    /* Products Grid */
+                    <div className="flex flex-wrap items-center justify-between gap-4 py-6">
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8">
+                        <p className="text-sm text-gray-500">
 
-                        {sortedProducts.map(product => {
+                            {isPending
+                                ? "Loading collection..."
+                                : isError
+                                    ? "Collection unavailable"
+                                    : `${sortedProducts.length} ${
+                                        sortedProducts.length === 1
+                                            ? "product"
+                                            : "products"
+                                    }`
+                            }
 
-                            const inWishlist = isInWishlist(product.id);
+                        </p>
 
-                            return (
+                        <div className="flex flex-wrap items-center gap-3">
 
-                                <div
-                                    key={product.id}
-                                    className="group relative border border-gray-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                            {search && (
+
+                                <button
+                                    type="button"
+                                    onClick={handleClearSearch}
+                                    className="flex items-center gap-2 bg-[#FAF9F6] border border-gray-200 px-3 py-2 text-xs"
                                 >
 
-                                    {/* Product Image */}
+                                    <span className="max-w-40 truncate">
+                                        {search}
+                                    </span>
 
-                                    <div className="relative aspect-3/4 overflow-hidden bg-gray-50">
+                                    <i className="ri-close-line text-base"></i>
 
-                                        <Link to={`/products/${product.id}`}>
+                                </button>
 
-                                            <img
-                                                src={product.image}
-                                                alt={product.name}
-                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                            />
+                            )}
 
-                                        </Link>
+                            {(search ||
+                                category !== "all" ||
+                                sort !== "default") && (
 
-                                        {/* Wishlist Button */}
+                                <button
+                                    type="button"
+                                    onClick={handleResetFilters}
+                                    className="text-xs font-medium underline text-gray-500 hover:text-black"
+                                >
+                                    Clear all
+                                </button>
 
-                                        <button
-                                            onClick={() => handleWishlistToggle(product)}
-                                            className={`absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition shadow-md ${
-                                                inWishlist
-                                                    ? "bg-white text-red-500"
-                                                    : "bg-white/90 text-gray-700 hover:text-red-500 hover:bg-white"
-                                            }`}
-                                            title={
-                                                inWishlist
-                                                    ? "Remove from Wishlist"
-                                                    : "Add to Wishlist"
-                                            }
-                                        >
+                            )}
 
-                                            <i className={`${inWishlist
-                                                ? "ri-heart-fill"
-                                                : "ri-heart-line"
-                                                } text-xl`}>
-                                            </i>
+                        </div>
 
-                                        </button>
+                    </div>
 
-                                        {/* Stock Status */}
+                    {/* Loading State */}
 
-                                        {product.stock <= 0 ? (
+                    {isPending ? (
 
-                                            <span className="absolute top-4 left-4 bg-black text-white text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10">
 
-                                                Out of stock
+                            {Array.from({ length: 8 }, (_, index) => (
 
-                                            </span>
+                                <div
+                                    key={index}
+                                    className="motion-safe:animate-pulse"
+                                >
 
-                                        ) : product.stock <= 5 && (
+                                    <div className="aspect-[3/4] bg-gray-100"></div>
 
-                                            <span className="absolute top-4 left-4 bg-red-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                                    <div className="h-3 w-1/3 bg-gray-100 mt-4"></div>
 
-                                                Only {product.stock} left
+                                    <div className="h-4 w-3/4 bg-gray-100 mt-3"></div>
 
-                                            </span>
+                                    <div className="h-4 w-1/4 bg-gray-100 mt-3"></div>
 
-                                        )}
+                                </div>
 
-                                    </div>
+                            ))}
 
-                                    {/* Product Information */}
+                        </div>
 
-                                    <div className="p-5 flex flex-col flex-1 justify-between">
+                    ) : isError ? (
 
-                                        <div>
+                        /* Error State */
 
-                                            <span className="text-xs uppercase tracking-widest text-gray-400 font-bold">
+                        <div className="text-center py-24">
+
+                            <i className="ri-error-warning-line text-5xl text-gray-400"></i>
+
+                            <h2 className="font-anton text-3xl mt-5">
+                                SOMETHING WENT WRONG.
+                            </h2>
+
+                            <p className="text-sm text-gray-500 mt-3">
+                                Unable to load the collection.
+                                Please try again.
+                            </p>
+
+                            <button
+                                type="button"
+                                onClick={() => refetch()}
+                                className="bg-black text-white px-8 py-4 text-xs font-bold tracking-wider mt-6 hover:bg-gray-800 transition-colors"
+                            >
+                                TRY AGAIN
+                            </button>
+
+                        </div>
+
+                    ) : sortedProducts.length === 0 ? (
+
+                        /* Empty State */
+
+                        <div className="text-center py-24">
+
+                            <i className="ri-search-line text-5xl text-gray-400"></i>
+
+                            <h2 className="font-anton text-4xl mt-5">
+                                NO MATCHES FOUND.
+                            </h2>
+
+                            <p className="text-sm text-gray-500 mt-3">
+
+                                {search
+                                    ? `No products match "${search}" with the selected filters.`
+                                    : "No products found in this category."
+                                }
+
+                            </p>
+
+                            <button
+                                type="button"
+                                onClick={handleResetFilters}
+                                className="bg-black text-white px-8 py-4 text-xs font-bold tracking-wider mt-6 hover:bg-gray-800 transition-colors"
+                            >
+                                EXPLORE ALL PRODUCTS
+                            </button>
+
+                        </div>
+
+                    ) : (
+
+                        /* Products Grid */
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10">
+
+                            {visibleProducts.map(product => {
+
+                                const inWishlist =
+                                    isInWishlist(product.id);
+
+                                return (
+
+                                    <article
+                                        key={product.id}
+                                        className="group min-w-0"
+                                    >
+
+                                        {/* Product Image */}
+
+                                        <div className="relative aspect-[3/4] overflow-hidden bg-gray-100">
+
+                                            <Link
+                                                to={`/products/${product.id}`}
+                                                className="block w-full h-full"
+                                            >
+
+                                                <img
+                                                    src={product.image}
+                                                    alt={product.name}
+                                                    loading="lazy"
+                                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                                />
+
+                                            </Link>
+
+                                            {/* Wishlist */}
+
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    handleWishlistToggle(product)
+                                                }
+                                                aria-pressed={inWishlist}
+                                                aria-label={
+                                                    inWishlist
+                                                        ? "Remove from wishlist"
+                                                        : "Add to wishlist"
+                                                }
+                                                className={`absolute top-2 right-2 md:top-3 md:right-3 w-8 h-8 md:w-10 md:h-10 rounded-full bg-white flex items-center justify-center transition-colors ${
+                                                    inWishlist
+                                                        ? "text-red-500"
+                                                        : "text-black hover:text-red-500"
+                                                }`}
+                                            >
+
+                                                <i className={`${
+                                                    inWishlist
+                                                        ? "ri-heart-fill"
+                                                        : "ri-heart-line"
+                                                } text-lg`}></i>
+
+                                            </button>
+
+                                            {/* Stock Indicator */}
+
+                                            {product.stock <= 0 ? (
+
+                                                <span className="absolute top-2 left-2 md:top-3 md:left-3 bg-black text-white px-2 py-1 text-[9px] font-semibold uppercase">
+                                                    Out of stock
+                                                </span>
+
+                                            ) : product.stock <= 5 && (
+
+                                                <span className="absolute top-2 left-2 md:top-3 md:left-3 bg-white text-black px-2 py-1 text-[9px] font-semibold uppercase">
+                                                    Only {product.stock} left
+                                                </span>
+
+                                            )}
+
+                                        </div>
+
+                                        {/* Product Information */}
+
+                                        <div className="pt-4">
+
+                                            <p className="text-[10px] uppercase tracking-widest text-gray-500">
                                                 {product.category}
-                                            </span>
+                                            </p>
 
-                                            <Link to={`/products/${product.id}`}>
+                                            <Link
+                                                to={`/products/${product.id}`}
+                                                className="block mt-2"
+                                            >
 
-                                                <h2 className="text-lg font-bold text-gray-900 mt-1 hover:underline line-clamp-1">
+                                                <h2 className="text-sm md:text-base font-semibold line-clamp-2 hover:underline">
                                                     {product.name}
                                                 </h2>
 
                                             </Link>
 
-                                            <p className="text-gray-500 text-sm mt-1 line-clamp-2">
-                                                {product.description}
+                                            <p className="text-sm md:text-base font-bold mt-2">
+                                                ₹{product.price?.toLocaleString("en-IN")}
                                             </p>
 
                                         </div>
 
-                                        <div className="flex items-center justify-between mt-5 pt-3 border-t border-gray-100">
+                                    </article>
 
-                                            <span className="text-lg font-extrabold text-black">
-                                                ₹{product.price?.toLocaleString("en-IN")}
-                                            </span>
+                                );
 
-                                            <Link
-                                                to={`/products/${product.id}`}
-                                                className="text-xs font-bold uppercase tracking-wider text-black hover:text-gray-600 flex items-center gap-1"
-                                            >
+                            })}
 
-                                                View Fit
+                        </div>
 
-                                                <i className="ri-arrow-right-line"></i>
+                    )}
 
-                                            </Link>
+                    {/* Infinite Scroll Observer */}
 
-                                        </div>
+                    {!isPending && !isError && hasMoreProducts && (
 
-                                    </div>
+                        <div
+                            ref={loadMoreRef}
+                            className="h-10"
+                            aria-hidden="true"
+                        ></div>
+
+                    )}
+
+                    {/* Collection Progress */}
+
+                    {!isPending &&
+                        !isError &&
+                        sortedProducts.length > 0 && (
+
+                            <div className="border-t border-gray-200 text-center mt-12 pt-8">
+
+                                <p className="text-xs text-gray-500">
+
+                                    Showing {visibleProducts.length} of{" "}
+                                    {sortedProducts.length} products
+
+                                </p>
+
+                                {/* Progress Bar */}
+
+                                <div className="w-48 h-1 bg-gray-200 mx-auto mt-4 overflow-hidden">
+
+                                    <div
+                                        className="h-full bg-black transition-all duration-300"
+                                        style={{
+                                            width: `${
+                                                visibleProducts.length /
+                                                sortedProducts.length * 100
+                                            }%`
+                                        }}
+                                    ></div>
 
                                 </div>
 
-                            );
-                        })}
+                                {/* Manual Loading Fallback */}
 
-                    </div>
+                                {hasMoreProducts ? (
 
-                )}
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            setVisibleCount(prev =>
+                                                Math.min(
+                                                    prev + 8,
+                                                    sortedProducts.length
+                                                )
+                                            )
+                                        }
+                                        className="border border-black px-8 py-3 text-xs font-bold tracking-wider mt-6 hover:bg-black hover:text-white transition-colors"
+                                    >
+                                        LOAD MORE
+                                    </button>
 
-            </div>
+                                ) : (
+
+                                    <>
+
+                                        <p className="text-xs text-gray-400 mt-4">
+                                            You've explored the entire collection.
+                                        </p>
+
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                window.scrollTo({
+                                                    top: 0,
+                                                    behavior: "smooth"
+                                                })
+                                            }
+                                            className="inline-flex items-center gap-2 text-xs font-bold tracking-wider mt-5"
+                                        >
+                                            BACK TO TOP
+
+                                            <i className="ri-arrow-up-line text-lg"></i>
+                                        </button>
+
+                                    </>
+
+                                )}
+
+                            </div>
+
+                        )}
+
+                </section>
+
+            </main>
 
             <Footer />
 

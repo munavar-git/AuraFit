@@ -8,7 +8,7 @@ const words = [
 function Marquee() {
     return (
         <section
-            className="overflow-hidden bg-[#E8E5DF] border-y border-black/10 py-5 md:py-7"
+            className="overflow-hidden bg-[#000000] text-white border-y border-black/10 py-5 md:py-7"
             aria-label="AURAFIT brand values"
         >
             <div className="marquee-track flex w-max">
@@ -40,9 +40,9 @@ function Marquee() {
                                 <span
                                     className="text-3xl md:text-4xl mx-8 md:mx-12"
                                     aria-hidden="true"
-                                >
-                                    ✳
-                                </span>
+                                />
+                                    
+                                
 
                             </div>
 

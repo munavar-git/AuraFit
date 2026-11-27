@@ -94,14 +94,7 @@ function ProductDetails() {
                                 className="w-full h-full object-cover"
                             />
                         </div>
-                        <div className="grid grid-cols-4 gap-3 mt-4">
-                            <div className="aspect-square rounded-lg overflow-hidden border-2 border-black cursor-pointer">
-                                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-                            </div>
-                            <div className="aspect-square rounded-lg overflow-hidden border border-gray-200 cursor-pointer opacity-70 hover:opacity-100 transition">
-                                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-                            </div>
-                        </div>
+                        
                     </div>
 
                     {/* Product Info Column */}

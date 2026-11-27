@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom';
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Home from '../pages/Home';
 import Login from '../pages/authentication/Login';
 import Register from '../pages/authentication/Register';
@@ -10,6 +11,7 @@ import Wishlist from '../pages/Wishlist';
 import MyOrders from '../pages/MyOrders';
 import { ProtectedRoute, PublicOnlyRoute } from './ProtectedRoute';
 
+
 import AdminProtectedRoute from '../admin/routes/AdminProtectedRoute';
 import Dashboard from '../admin/pages/Dashboard';
 import AdminLayout from '../admin/components/AdminLayout';
@@ -19,8 +21,19 @@ import EditProduct from "../admin/pages/EditProduct";
 import AdminUsers from "../admin/pages/Users";
 import AdminOrders from "../admin/pages/Orders";
 import OrderDetails from "../admin/pages/OrderDetails";
+
+
 function AppRouter() {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+    }, [pathname]);
     return (
+        
         <Routes>
             {/* Public Routes */}
             <Route path="/" element={<Home />} />

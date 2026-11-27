@@ -14,8 +14,8 @@ function Home() {
         <div>
             <NavBar />
             <HeroSection />
-            <Marquee />
             <CategorySection />
+            <Marquee />
             <FeaturedProducts />
             <CampaignSection />
             <ShopTheLook />
