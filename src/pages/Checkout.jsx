@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
 import Navbar from "../components/layout/NavBar";
 import Footer from "../components/layout/Footer";
 import { createOrder } from "../services/orderService";
 import { useCart } from "../hooks/useCart";
+
+import {
+    getProductById,
+    updateProduct
+} from "../services/productService";
 
 function Checkout() {
     const navigate = useNavigate();
@@ -30,6 +35,8 @@ function Checkout() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [orderSuccess, setOrderSuccess] = useState(null);
     const [error, setError] = useState("");
+    const submittingRef = useRef(false);
+    const [orderWarning, setOrderWarning] = useState("");
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -41,20 +48,67 @@ function Checkout() {
 
     const handleSubmitOrder = async (e) => {
         e.preventDefault();
-        setError("");
 
-        if (cartItems.length === 0) {
-            setError("Your cart is empty. Please add items before checking out.");
+        if (submittingRef.current || orderSuccess) return;
+
+        setError("");
+        setOrderWarning("");
+
+        if (!user?.id) {
+            navigate("/login");
             return;
         }
 
+        if (cartItems.length === 0) {
+            setError("Your cart is empty.");
+            return;
+        }
+
+        submittingRef.current = true;
         setIsSubmitting(true);
+
         try {
+            // Group quantities by product ID
+            const productQuantities = {};
+
+            for (const item of cartItems) {
+                const quantity = Number(item.quantity);
+
+                if (!Number.isInteger(quantity) || quantity <= 0) {
+                    throw new Error("Invalid product quantity.");
+                }
+
+                productQuantities[item.id] =
+                    (productQuantities[item.id] || 0) + quantity;
+            }
+
+            const stockUpdates = [];
+
+            // Verify latest product stock
+            for (const [id, quantity] of Object.entries(productQuantities)) {
+
+                const product = await getProductById(id);
+                const currentStock = Number(product.stock);
+
+                if (!Number.isFinite(currentStock) ||
+                    currentStock < quantity) {
+                    throw new Error(
+                        `Insufficient stock for ${product.name}.`
+                    );
+                }
+
+                stockUpdates.push({
+                    id,
+                    stock: currentStock - quantity
+                });
+            }
+
+            // Create order
             const orderPayload = {
-                id: "ORD-" + Math.floor(100000 + Math.random() * 900000),
-                userId: user?.id || "guest",
+                userId: user.id,
                 customerName: formData.fullName,
                 customerEmail: formData.email,
+
                 shippingAddress: {
                     address: formData.address,
                     city: formData.city,
@@ -62,6 +116,7 @@ function Checkout() {
                     postalCode: formData.postalCode,
                     phone: formData.phone
                 },
+
                 items: cartItems,
                 subtotal,
                 shippingFee,
@@ -72,11 +127,46 @@ function Checkout() {
             };
 
             const savedOrder = await createOrder(orderPayload);
-            await clearCart();
+
+            // Update stock after successful order creation
+            const stockResults = await Promise.allSettled(
+                stockUpdates.map(product =>
+                    updateProduct(product.id, {
+                        stock: product.stock
+                    })
+                )
+            );
+
+            const warnings = [];
+
+            if (stockResults.some(result =>
+                result.status === "rejected"
+            )) {
+                warnings.push(
+                    "Some inventory updates failed. Please contact support."
+                );
+            }
+
+            // Clear cart separately
+            try {
+                await clearCart();
+            } catch {
+                warnings.push(
+                    "Your order was placed, but your cart could not be cleared."
+                );
+            }
+
+            setOrderWarning(warnings.join(" "));
             setOrderSuccess(savedOrder);
+
         } catch (err) {
-            setError(err.message || "Something went wrong while placing your order.");
+            setError(
+                err.message ||
+                "Something went wrong while placing your order."
+            );
+
         } finally {
+            submittingRef.current = false;
             setIsSubmitting(false);
         }
     };
@@ -97,7 +187,12 @@ function Checkout() {
                     <p className="text-gray-600 mt-3 text-base">
                         Your order has been placed successfully and is being prepared.
                     </p>
-
+                    {orderWarning && (
+                        <div className="bg-amber-50 border border-amber-200
+                    text-amber-800 p-4 rounded-xl mt-5 text-sm">
+                            {orderWarning}
+                        </div>
+                    )}
                     <div className="bg-gray-50 border border-gray-100 rounded-2xl p-6 my-8 text-left max-w-lg mx-auto">
                         <div className="flex justify-between items-center pb-3 border-b border-gray-200 text-sm">
                             <span className="text-gray-500">Order ID:</span>
@@ -112,7 +207,7 @@ function Checkout() {
                             <span className="uppercase font-semibold text-black">{orderSuccess.paymentMethod}</span>
                         </div>
                         <div className="flex justify-between items-center pt-3 text-base font-bold">
-                            <span>Amount Paid:</span>
+                            <span>Order Total:</span>
                             <span className="text-black">₹{orderSuccess.total?.toLocaleString("en-IN")}</span>
                         </div>
                     </div>
@@ -292,9 +387,8 @@ function Checkout() {
                             </h2>
 
                             <div className="flex flex-col gap-3">
-                                <label className={`flex items-center gap-4 p-4 border rounded-xl cursor-pointer transition ${
-                                    formData.paymentMethod === "cod" ? "border-black bg-gray-50" : "border-gray-200 hover:border-gray-300"
-                                }`}>
+                                <label className={`flex items-center gap-4 p-4 border rounded-xl cursor-pointer transition ${formData.paymentMethod === "cod" ? "border-black bg-gray-50" : "border-gray-200 hover:border-gray-300"
+                                    }`}>
                                     <input
                                         type="radio"
                                         name="paymentMethod"
@@ -309,9 +403,8 @@ function Checkout() {
                                     </div>
                                 </label>
 
-                                <label className={`flex items-center gap-4 p-4 border rounded-xl cursor-pointer transition ${
-                                    formData.paymentMethod === "upi" ? "border-black bg-gray-50" : "border-gray-200 hover:border-gray-300"
-                                }`}>
+                                <label className={`flex items-center gap-4 p-4 border rounded-xl cursor-pointer transition ${formData.paymentMethod === "upi" ? "border-black bg-gray-50" : "border-gray-200 hover:border-gray-300"
+                                    }`}>
                                     <input
                                         type="radio"
                                         name="paymentMethod"
@@ -326,9 +419,8 @@ function Checkout() {
                                     </div>
                                 </label>
 
-                                <label className={`flex items-center gap-4 p-4 border rounded-xl cursor-pointer transition ${
-                                    formData.paymentMethod === "card" ? "border-black bg-gray-50" : "border-gray-200 hover:border-gray-300"
-                                }`}>
+                                <label className={`flex items-center gap-4 p-4 border rounded-xl cursor-pointer transition ${formData.paymentMethod === "card" ? "border-black bg-gray-50" : "border-gray-200 hover:border-gray-300"
+                                    }`}>
                                     <input
                                         type="radio"
                                         name="paymentMethod"

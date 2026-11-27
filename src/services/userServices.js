@@ -84,3 +84,11 @@ export async function updateUserStatus(id, isBlocked) {
         isBlocked: user.isBlocked
     };
 }
+
+export async function getUserById(id) {
+    const response = await axios.get(`${api_url}/${id}`);
+
+    const { password, ...safeUser } = response.data;
+
+    return safeUser;
+}

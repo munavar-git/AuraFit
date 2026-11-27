@@ -21,7 +21,7 @@ const authSlice = createSlice({
     initialState,
     reducers: {
         loginSuccess: (state, action) => {
-            const {password:_,...safeUser} = action.payload
+            const { password: _, ...safeUser } = action.payload
             state.user = safeUser;
             state.isAuthenticated = true;
             localStorage.setItem("aurafit_user", JSON.stringify(safeUser));
@@ -32,9 +32,14 @@ const authSlice = createSlice({
             localStorage.removeItem("aurafit_user");
         },
         updateUser: (state, action) => {
-            const {password:_,safeUser} = action.payload
+            const { password: _, ...safeUser } = action.payload;
+
             state.user = { ...state.user, ...safeUser };
-            localStorage.setItem("aurafit_user", JSON.stringify(state.user));
+
+            localStorage.setItem(
+                "aurafit_user",
+                JSON.stringify(state.user)
+            );
         }
     }
 });

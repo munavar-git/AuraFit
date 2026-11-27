@@ -47,7 +47,7 @@
       "price": 1199,
       "image": "/images/products/gym-bag.png",
       "description": "Spacious gym bag for everyday training.",
-      "stock": 5,
+      "stock": 0,
       "featured": true
     },
     {
@@ -147,44 +147,8 @@
       "name": "amna liya",
       "email": "amna@gmail.com",
       "password": "amnamol",
-      "cart": [
-        {
-          "id": "2",
-          "name": "AURAFIT Women's Essential Quarter-Zip Training Top",
-          "category": "women",
-          "price": 1599,
-          "image": "/images/products/AURAFIT Women's Essential Quarter-Zip Training Top.jpg",
-          "description": "comfortable and confident through every workout with the AURAFIT Women's Essential Quarter-Zip Training Top.",
-          "stock": 18,
-          "featured": true,
-          "size": "XL",
-          "quantity": 1
-        },
-        {
-          "id": "1",
-          "name": "AURAFIT Performance T-Shirt",
-          "category": "men",
-          "price": 1299,
-          "image": "/images/products/performance-tshirt.jpg",
-          "description": "Lightweight performance training t-shirt.",
-          "stock": 25,
-          "featured": true,
-          "size": "M",
-          "quantity": 1
-        }
-      ],
-      "wishlist": [
-        {
-          "id": "2",
-          "name": "AURAFIT Women's Essential Quarter-Zip Training Top",
-          "category": "women",
-          "price": 1599,
-          "image": "/images/products/AURAFIT Women's Essential Quarter-Zip Training Top.jpg",
-          "description": "comfortable and confident through every workout with the AURAFIT Women's Essential Quarter-Zip Training Top.",
-          "stock": 18,
-          "featured": true
-        }
-      ],
+      "cart": [],
+      "wishlist": [],
       "id": "r2MU2Z9ks1E",
       "role": "user",
       "isBlocked": false
@@ -467,6 +431,138 @@
       "paymentMethod": "cod",
       "status": "Cancelled",
       "createdAt": "2026-11-23T06:04:31.551Z"
+    },
+    {
+      "id": "rehI07N2U6w",
+      "userId": "r2MU2Z9ks1E",
+      "customerName": "amna liya",
+      "customerEmail": "amna@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra",
+        "city": "kakanjeri",
+        "state": "kerala",
+        "postalCode": "674637",
+        "phone": "9823572145"
+      },
+      "items": [
+        {
+          "id": "5",
+          "name": "AURAFIT Gym Bag",
+          "category": "accessories",
+          "price": 1199,
+          "image": "/images/products/gym-bag.png",
+          "description": "Spacious gym bag for everyday training.",
+          "stock": 5,
+          "featured": true,
+          "size": "S",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 1199,
+      "shippingFee": 99,
+      "total": 1298,
+      "paymentMethod": "upi",
+      "status": "Delivered",
+      "createdAt": "2026-11-26T18:12:07.497Z"
+    },
+    {
+      "id": "82-WCWXkYJk",
+      "userId": "r2MU2Z9ks1E",
+      "customerName": "amna liya",
+      "customerEmail": "amna@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra",
+        "city": "kakanjeri",
+        "state": "kerala",
+        "postalCode": "674637",
+        "phone": "9823572145"
+      },
+      "items": [
+        {
+          "id": "2",
+          "name": "AURAFIT Women's Essential Quarter-Zip Training Top",
+          "category": "women",
+          "price": 1599,
+          "image": "/images/products/AURAFIT Women's Essential Quarter-Zip Training Top.jpg",
+          "description": "comfortable and confident through every workout with the AURAFIT Women's Essential Quarter-Zip Training Top.",
+          "stock": 18,
+          "featured": true,
+          "size": "M",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 1599,
+      "shippingFee": 0,
+      "total": 1599,
+      "paymentMethod": "cod",
+      "status": "Processing",
+      "createdAt": "2026-11-26T18:14:03.325Z"
+    },
+    {
+      "userId": "r2MU2Z9ks1E",
+      "customerName": "amna liya",
+      "customerEmail": "amna@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra kakanjeri",
+        "city": "pookiparambu",
+        "state": "kerala",
+        "postalCode": "673638",
+        "phone": "+9123456789099"
+      },
+      "items": [
+        {
+          "id": "5",
+          "name": "AURAFIT Gym Bag",
+          "category": "accessories",
+          "price": 1199,
+          "image": "/images/products/gym-bag.png",
+          "description": "Spacious gym bag for everyday training.",
+          "stock": 5,
+          "featured": true,
+          "size": "L",
+          "quantity": 4
+        }
+      ],
+      "subtotal": 4796,
+      "shippingFee": 0,
+      "total": 4796,
+      "paymentMethod": "cod",
+      "status": "Processing",
+      "createdAt": "2026-11-26T18:32:46.831Z",
+      "id": "pb-XdFZmVdU"
+    },
+    {
+      "userId": "ZTjiJL5dbp8",
+      "customerName": "munavar",
+      "customerEmail": "ali@gmail.com",
+      "shippingAddress": {
+        "address": "kinfra",
+        "city": "kakanjeri",
+        "state": "kerala",
+        "postalCode": "674637",
+        "phone": "+919823572145"
+      },
+      "items": [
+        {
+          "id": "5",
+          "name": "AURAFIT Gym Bag",
+          "category": "accessories",
+          "price": 1199,
+          "image": "/images/products/gym-bag.png",
+          "description": "Spacious gym bag for everyday training.",
+          "stock": 1,
+          "featured": true,
+          "size": "M",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 1199,
+      "shippingFee": 99,
+      "total": 1298,
+      "paymentMethod": "cod",
+      "status": "Processing",
+      "createdAt": "2026-11-26T18:33:55.270Z",
+      "id": "ZT9w5tmItSc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
